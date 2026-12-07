@@ -1,14 +1,211 @@
 {
-  "source_commit": "d9a2982790afffd01255e67b2ede7a2751996b20",
+  "source_commit": "7f5019045092556cbb1804326931ea0d1131322a",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
+  "spec_baseline": {
+    "retrieved_at": "2026-12-02",
+    "pages": {
+      "06.2": {
+        "id": "70714729",
+        "title": "06.2 文件維護規則",
+        "version": 25
+      },
+      "03": {
+        "id": "62424386",
+        "title": "03 問題決策",
+        "version": 70
+      },
+      "01.1": {
+        "id": "62424368",
+        "title": "01.1 模組、資料邊界、角色",
+        "version": 48
+      },
+      "01.2.1": {
+        "id": "62424377",
+        "title": "01.2.1 業務資料與狀態規則",
+        "version": 31
+      },
+      "01.4.1.1": {
+        "id": "70713575",
+        "title": "01.4.1.1 介面架構與導覽",
+        "version": 33
+      },
+      "01.4.1.2": {
+        "id": "70713576",
+        "title": "01.4.1.2 共通規範與操作索引",
+        "version": 31
+      },
+      "01.4.1.3": {
+        "id": "70715278",
+        "title": "01.4.1.3 多語系對照文件",
+        "version": 5
+      },
+      "A01": {
+        "id": "70714939",
+        "title": "01.3.1.1 總控台登入與租戶開通（A01）",
+        "version": 45
+      },
+      "H02": {
+        "id": "70714940",
+        "title": "01.3.1.2 業務平台整合、登入與個人設定（H02）",
+        "version": 44
+      },
+      "H01": {
+        "id": "70714945",
+        "title": "01.3.2.2 安全隔離與受控資料交換（H01）",
+        "version": 10
+      },
+      "A11": {
+        "id": "70714947",
+        "title": "01.3.2.1角色與資料觀看權限（A11）",
+        "version": 31
+      },
+      "A05": {
+        "id": "70714950",
+        "title": "01.3.3.1 站內客服（A05）",
+        "version": 19
+      },
+      "A12": {
+        "id": "70714951",
+        "title": "01.3.3.2 對話資料儲存（A12）",
+        "version": 8
+      },
+      "A06": {
+        "id": "70714953",
+        "title": "01.3.4.1 收件匣與工作台（A06）",
+        "version": 7
+      },
+      "A07": {
+        "id": "70714954",
+        "title": "01.3.4.2 客服狀態、分派、回覆與內部協作（A07）",
+        "version": 19
+      },
+      "A08": {
+        "id": "70714956",
+        "title": "01.3.5.1 案件生命週期與評價（A08）",
+        "version": 13
+      },
+      "A09": {
+        "id": "70714957",
+        "title": "01.3.5.2 追蹤、通知與服務時間統計（A09）",
+        "version": 12
+      },
+      "A18": {
+        "id": "70714925",
+        "title": "01.3.6.1 玩家備註（A18）",
+        "version": 11
+      },
+      "AUTH-02": {
+        "id": "70713578",
+        "title": "總控台登入",
+        "version": 24
+      },
+      "ADM-01": {
+        "id": "70713579",
+        "title": "客戶列表",
+        "version": 31
+      },
+      "ADM-02": {
+        "id": "70713580",
+        "title": "客戶詳情與服務授權",
+        "version": 47
+      },
+      "ADM-03": {
+        "id": "70713581",
+        "title": "平台操作紀錄",
+        "version": 21
+      },
+      "ADM-04": {
+        "id": "70713582",
+        "title": "總控個人設定",
+        "version": 22
+      },
+      "AUTH-01": {
+        "id": "70713577",
+        "title": "租戶登入",
+        "version": 34
+      },
+      "TEN-33": {
+        "id": "70715455",
+        "title": "上線準備清單",
+        "version": 13
+      },
+      "TEN-11": {
+        "id": "70713603",
+        "title": "帳號與權限",
+        "version": 55
+      },
+      "TEN-13": {
+        "id": "70713605",
+        "title": "渠道接入與業務整合",
+        "version": 30
+      },
+      "TEN-16": {
+        "id": "70713608",
+        "title": "租戶操作紀錄",
+        "version": 21
+      },
+      "TEN-21": {
+        "id": "70713609",
+        "title": "租戶個人設定",
+        "version": 25
+      },
+      "TEN-22": {
+        "id": "70713610",
+        "title": "玩家備註設定",
+        "version": 17
+      },
+      "TEN-01": {
+        "id": "70713584",
+        "title": "雙角色整合儀表板（M1 簡化版）",
+        "version": 22
+      },
+      "TEN-03": {
+        "id": "70713586",
+        "title": "客服中心收件匣",
+        "version": 19
+      },
+      "TEN-04": {
+        "id": "70713587",
+        "title": "案件處理",
+        "version": 33
+      },
+      "TEN-02": {
+        "id": "70713585",
+        "title": "我的工作",
+        "version": 16
+      },
+      "TEN-05": {
+        "id": "70713588",
+        "title": "案件區",
+        "version": 16
+      },
+      "PLY-01": {
+        "id": "70713620",
+        "title": "Web IM 與我的服務案件",
+        "version": 24
+      },
+      "00": {
+        "id": "70715120",
+        "title": "修訂紀錄",
+        "version": 54
+      },
+      "04": {
+        "id": "62424388",
+        "title": "04 開發交付",
+        "version": 17
+      }
+    }
+  },
+  "known_gap_count": 16,
+  "acceptance": "Published (Not Accepted)",
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "assets/index-CPZnLhU1.css": "1463e86683ba3c4ebd94c245f8dbadd36741fb81c49c5e8ce4874fc2bd923909",
-    "assets/index-DMKs5cga.js": "02ea0eafd32183c28cb95fabf9bbc30d5c4acdde3e3e271d4862fe80555627b9",
-    "index.html": "1be288446ca4f1c58a7ec53ff1b6307ef7e6a61b2d88a7cbda2288e1fd2ae325",
+    "assets/index-KQXJGB3_.js": "f2b6baf7f06200a77805cc76e32662e037ab8237b6907c681672bdd62d249d73",
+    "index.html": "b3c97ed2f3d732a4df35934a8fb81dcad552d8050998f690ebc61b7a0d4a0fc1",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"
