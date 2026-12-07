@@ -1,5 +1,5 @@
 {
-  "source_commit": "7f5019045092556cbb1804326931ea0d1131322a",
+  "source_commit": "da0d06cd0878c85fff1714d8b3eef66f71eb4fe9",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
@@ -176,11 +176,6 @@
         "title": "我的工作",
         "version": 16
       },
-      "TEN-05": {
-        "id": "70713588",
-        "title": "案件區",
-        "version": 16
-      },
       "PLY-01": {
         "id": "70713620",
         "title": "Web IM 與我的服務案件",
@@ -198,14 +193,14 @@
       }
     }
   },
-  "known_gap_count": 16,
+  "known_gap_count": 0,
   "acceptance": "Published (Not Accepted)",
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/index-CPZnLhU1.css": "1463e86683ba3c4ebd94c245f8dbadd36741fb81c49c5e8ce4874fc2bd923909",
-    "assets/index-KQXJGB3_.js": "f2b6baf7f06200a77805cc76e32662e037ab8237b6907c681672bdd62d249d73",
-    "index.html": "b3c97ed2f3d732a4df35934a8fb81dcad552d8050998f690ebc61b7a0d4a0fc1",
+    "assets/index-BtJWJlcO.css": "dca0f66797dd65d110ed32f1298cb50dc65012a11c958edbaf41814375d06bf7",
+    "assets/index-C__7CEXK.js": "c49b40a2bc29e6cbfc169d56fd38f1541d9ad68a3a4d323201db93c95d3eb657",
+    "index.html": "2a09a55c20bcd25d9cbdb3c3e14de928f65971950280ff60dbcb618352b4ea72",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"
