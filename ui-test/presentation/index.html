@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用一筆提款詢問讀懂 PRX 的產品與商業設計、NGSS3 接入提案與合成 Demo。">
+<title>PRX｜從玩家求助到跨平台服務</title>
+<style>
+:root {
+  --paper:#f6f5fb; --white:#fff; --ink:#242137; --muted:#5d5670; --rule:#dcd7e9;
+  --accent:#6045df; --link:#4930ba; --tint:#eeebff; --dark:#211944; --on-dark:#e0d9ff;
+  --font:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+}
+* { box-sizing:border-box }
+html { scroll-padding-top:2rem }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.75 var(--font) }
+::selection { background:var(--tint); color:var(--link) }
+a { color:var(--link); text-underline-offset:.22em }
+:focus-visible { outline:3px solid var(--accent); outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed; top:.8rem; left:.8rem; z-index:5; padding:.5rem 1rem; background:var(--white); transform:translateY(-200%) }
+.skip:focus { transform:none }
+.frame { width:min(1264px, calc(100% - 80px)); margin-inline:auto }
+.mast { background:var(--dark); color:var(--white) }
+.mast-inner { display:flex; align-items:center; min-height:68px; gap:1.1rem; border-bottom:1px solid var(--muted) }
+.wordmark { font-size:1.45rem; font-weight:850; line-height:1; letter-spacing:-.04em }
+.mast small { color:var(--on-dark); font-size:.875rem }
+.mast-inner a { margin-left:auto; color:var(--on-dark); font-size:.94rem }
+.mast-inner a:focus-visible { outline-color:var(--on-dark) }
+.hero { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr); align-items:center; gap:4rem; padding:4rem 0 4.5rem }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2 { text-wrap:balance; letter-spacing:-.035em; line-height:1.2 }
+h1 { font:800 clamp(2.7rem,5vw,4.75rem)/1.12 var(--serif); letter-spacing:-.035em }
+h1 span { display:block; color:var(--on-dark) }
+.hero p { margin:1.5rem 0; color:var(--on-dark); font-size:1.13rem; max-width:31em }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.55rem 1rem; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:var(--white); text-decoration:none; font-weight:700 }
+.button:hover { background:var(--link); border-color:var(--link) }
+.hero .button { background:var(--on-dark); border-color:var(--on-dark); color:var(--dark) }
+.hero .button:hover { background:var(--white) }
+.hero .button:focus-visible { outline-color:var(--on-dark) }
+.hero-map { list-style:none; padding:0; margin:0; border-top:1px solid var(--muted) }
+.hero-map li { border-bottom:1px solid var(--muted) }
+.hero-map a { display:grid; grid-template-columns:3rem 1fr; gap:1rem; align-items:center; color:var(--white); padding:.72rem .5rem; text-decoration:none }
+.hero-map a:hover { background:var(--ink) }
+.hero-map a:focus-visible { outline-color:var(--on-dark) }
+.hero-map span { color:var(--on-dark); font-variant-numeric:tabular-nums }
+.layout { display:grid; grid-template-columns:168px minmax(0,1fr); column-gap:3.25rem; align-items:start }
+.index { position:sticky; top:2rem; margin-top:3.8rem }
+.index p { color:var(--muted); padding:.45rem .65rem; font-size:.85rem }
+.index ol { list-style:none; margin:0; padding:0; border-block:1px solid var(--rule) }
+.index a { display:grid; grid-template-columns:1.75rem 1fr; padding:.48rem .65rem; color:var(--muted); font-size:.94rem; text-decoration:none }
+.index a:hover,.index a[aria-current="location"] { background:var(--tint); color:var(--link) }
+.index a[aria-current="location"] { font-weight:750; box-shadow:inset 2px 0 var(--accent) }
+.chapter { padding:3.65rem 0; border-bottom:1px solid var(--rule) }
+.chapter-title { display:grid; grid-template-columns:2.6rem minmax(0,1fr); column-gap:.7rem; align-items:baseline }
+.chapter-title span { color:var(--link); font-weight:700; font-variant-numeric:tabular-nums }
+h2 { font-size:clamp(2rem,3.4vw,3.15rem); font-weight:800 }
+h3 { font-size:1.1rem; line-height:1.5 }
+.lead { max-width:42em; margin:.9rem 0 1.6rem; font-size:1.1rem; color:var(--muted) }
+.bridge { margin:1.45rem 0 0; font-weight:700 }
+.bridge a { display:inline-block; padding:.35rem 0 }
+.related { display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem 1.1rem; margin:1.05rem 0 0; font-size:.94rem }
+.related span { color:var(--muted) }
+.related a { display:inline-block; padding:.28rem 0 }
+.example { margin:0 0 1.35rem; padding:1.3rem 1.55rem; border:1px solid var(--rule); border-radius:8px; background:var(--white) }
+.example blockquote { margin:0; font:700 1.5rem/1.55 var(--serif) }
+.example p { margin-top:.35rem; color:var(--muted) }
+.rows { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--rule) }
+.rows div { padding:.9rem 1.05rem }
+.rows div + div { border-left:1px solid var(--rule) }
+.rows p,.detail p { margin:.3rem 0 0; color:var(--muted) }
+.disclosures { margin-top:1.35rem; border-top:1px solid var(--rule) }
+details { border-bottom:1px solid var(--rule) }
+summary { padding:.7rem .45rem; color:var(--link); cursor:pointer; font-weight:700 }
+summary:hover { background:var(--tint) }
+.detail { padding:.25rem .8rem 1.1rem; max-width:56em }
+.detail p + p { margin-top:.7rem }
+.detail dl { margin:.25rem 0 }
+.detail dt { font-weight:700; margin-top:.55rem }
+.detail dd { margin:0; color:var(--muted) }
+.comparison { border-collapse:collapse; width:100%; text-align:left }
+.comparison th,.comparison td { padding:.5rem .65rem; border-bottom:1px solid var(--rule); vertical-align:top }
+.comparison th:first-child { width:21% }
+.money { background:var(--tint); border:1px solid var(--rule); padding:1.35rem 1.5rem; border-radius:8px }
+.money strong { font-size:1.28rem }
+.money p { color:var(--muted); margin-top:.3rem }
+.figure { border:1px solid var(--rule); border-radius:8px; background:var(--white); overflow:hidden }
+.figure svg { display:block; width:100%; height:auto; font-family:var(--font) }
+.figure figcaption { padding:.75rem 1.15rem; color:var(--muted); font-size:.92rem; border-top:1px solid var(--rule) }
+.figure .node { fill:var(--white); stroke:var(--rule); stroke-width:2 }
+.figure .focus-node { fill:var(--tint); stroke:var(--accent); stroke-width:2 }
+.figure .edge { stroke:var(--muted); stroke-width:2; fill:none }
+.figure .edge-optional { stroke-dasharray:6 4 }
+.figure .name { fill:var(--ink); font-size:24px; font-weight:750 }
+.figure .sub { fill:var(--muted); font-size:18px }
+.figure .edge-label { fill:var(--muted); font-size:16px }
+.figure .mask { fill:var(--white) }
+.figure .arrowhead { fill:var(--muted) }
+.switcher { margin-top:1.35rem; border:1px solid var(--rule); border-radius:8px; background:var(--white) }
+.switcher-title { padding:.9rem 1.1rem 0 }
+.choices { padding:.75rem 1.1rem; border-bottom:1px solid var(--rule); display:flex; gap:.5rem; flex-wrap:wrap }
+.choices button { min-height:42px; border:1px solid var(--muted); border-radius:6px; background:var(--white); padding:.35rem .8rem; font:700 .95rem/1.4 var(--font); color:var(--link); cursor:pointer }
+.choices button:hover { background:var(--tint) }
+.choices [aria-pressed="true"] { background:var(--tint); border-color:var(--accent); box-shadow:inset 0 -3px var(--accent) }
+.scenario { padding:1.1rem 1.25rem }
+.scenario + .scenario { border-top:1px solid var(--rule) }
+.scenario p { margin:.3rem 0 0; color:var(--muted) }
+.gates { margin:0; padding:0; list-style:none; counter-reset:gate; border-top:1px solid var(--rule) }
+.gates > li { counter-increment:gate }
+.gates summary { list-style:none; display:grid; grid-template-columns:2rem minmax(0,1fr) minmax(0,1.5fr) 1.5rem; gap:.6rem; align-items:baseline; color:var(--ink); padding:.8rem .55rem }
+.gates summary::-webkit-details-marker { display:none }
+.gates summary::before { content:counter(gate, decimal-leading-zero); color:var(--link); font-variant-numeric:tabular-nums }
+.gates summary::after { content:"+"; justify-self:end; color:var(--link) }
+.gates details[open] summary::after { content:"−" }
+.gates summary small { font-size:.93rem; font-weight:400; color:var(--muted) }
+.gates .detail { margin-left:2.6rem }
+.demo-action { display:flex; gap:1rem; align-items:center; margin-top:1.5rem }
+.demo-action span { font-size:.93rem; color:var(--muted) }
+.footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; padding:1.7rem 0 2rem; color:var(--muted); font-size:.9rem }
+.pan { overflow-x:auto; overscroll-behavior-x:contain }
+.pan:focus-visible { outline-offset:-3px }
+.figure .pan svg { min-width:640px }
+.pan > .comparison { min-width:34rem }
+/* edge shadows appear only while table columns are scrolled out of view */
+.pan:has(> .comparison) { background:
+  linear-gradient(to right, var(--paper) 30%, rgb(246 245 251 / 0)) left / 2.5rem 100% no-repeat local,
+  linear-gradient(to left, var(--paper) 30%, rgb(246 245 251 / 0)) right / 2.5rem 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%, rgb(36 33 55 / .2), rgb(36 33 55 / 0)) left / .8rem 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%, rgb(36 33 55 / .2), rgb(36 33 55 / 0)) right / .8rem 100% no-repeat scroll }
+@media (max-width: 900px) {
+  .frame { width:calc(100% - 40px) }
+  .mast-inner { flex-wrap:wrap; row-gap:.4rem; padding-block:.7rem }
+  .hero { grid-template-columns:minmax(0,1fr); gap:2.5rem; padding:2.75rem 0 3rem }
+  .layout { display:block }
+  .index { display:none }
+  .chapter { padding:2.75rem 0 }
+}
+@media (max-width: 700px) {
+  .rows { grid-template-columns:minmax(0,1fr) }
+  .rows div + div { border-left:none; border-top:1px solid var(--rule) }
+}
+@media (max-width: 560px) {
+  .example { padding:1.1rem 1.15rem }
+  .example blockquote { font-size:1.3rem }
+  .gates summary { grid-template-columns:2rem minmax(0,1fr) 1.5rem }
+  .gates summary small { grid-column:2 / 3 }
+  .gates .detail { margin-left:0 }
+}
+@media print {
+  .frame { width:100% }
+  .index,.hero-map,.choices,.bridge,.skip,.button { display:none!important }
+  .layout,.hero { display:block }
+  .hero,.chapter { padding:1.3rem 0 }
+  .mast { background:var(--white); color:var(--ink) }
+  h1 span,.mast small,.hero p { color:var(--ink) }
+  details::details-content { content-visibility:visible }
+  details > :not(summary),.scenario[hidden] { display:block!important }
+  .figure,.example,.scenario { break-inside:avoid }
+}
+/* walkthrough:css */
+.walk-group h3 { font-size: 1rem; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: .4rem; margin-top: 2.2rem }
+ol.walk { list-style: none; margin: 0; padding: 0 }
+ol.walk summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 1.5rem; gap: .6rem; align-items: baseline; color: var(--ink); padding: .72rem .45rem }
+ol.walk summary::-webkit-details-marker { display: none }
+ol.walk summary::after { content: "+"; justify-self: end; color: var(--link) }
+ol.walk details[open] summary::after { content: "−" }
+ol.walk summary small { font-weight: 400; color: var(--muted) }
+ol.walk summary:hover { background: var(--tint) }
+ol.steps { margin: .25rem 0 .2rem; padding-left: 1.3rem; display: grid; gap: .25rem }
+ol.walk .daily { margin: .35rem 0 0; font-size: .85rem; color: var(--muted) }
+.demo-action { flex-wrap: wrap }
+@media (max-width: 700px) { ol.walk summary { grid-template-columns: minmax(0, 1fr) 1.5rem } ol.walk summary small { grid-column: 1 / -1 } }
+/* /walkthrough:css */
+/* iam:css */
+.iam-overview li { overflow-wrap: anywhere; margin: .5rem 0 }
+.iam-overview .iam-subhead { margin: 2rem 0 .8rem }
+.iam-overview .iam-identities { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: .9rem }
+.iam-overview .iam-identities > li { margin: 0 }
+.iam-overview .iam-card { border: 1px solid var(--rule); border-radius: 8px; background: var(--white); padding: 1rem 1.1rem }
+.iam-overview .iam-card h4 { margin: 0 0 .3rem; font-size: 1rem }
+.iam-overview .iam-card .iam-can { margin: 0 0 .5rem; color: var(--muted); font-size: .94rem }
+.iam-overview .iam-card ol { margin: .2rem 0 .5rem; padding-left: 1.25rem; display: grid; gap: .3rem; font-size: .94rem }
+.iam-overview .iam-card .iam-denied { margin: 0; font-size: .9rem; color: var(--muted) }
+.iam-overview .iam-diagram { margin: 1.4rem 0 0 }
+.iam-overview .iam-legend { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .8rem 0 0; padding: 0; font-size: .9rem; color: var(--muted) }
+.iam-overview .iam-legend > li { margin: 0; display: flex; align-items: center; gap: .45rem }
+.iam-overview .swatch { display: inline-block; width: 1.6rem; height: 0; border-top: 3px solid var(--accent) }
+.iam-overview .swatch.read { border-color: var(--link) }
+.iam-overview .swatch.deny { border-top-style: dashed; border-color: #be123c }
+.iam-overview .rows h4 { margin: 0 0 .3rem; font-size: 1rem }
+.iam-overview .comparison td, .iam-overview .comparison th { overflow-wrap: anywhere }
+/* /iam:css */
+</style>
+</head>
+<body>
+<a class="skip" href="#need">跳到正文</a>
+<header class="mast" id="top">
+  <div class="frame">
+    <div class="mast-inner"><span class="wordmark">PRX</span><small>產品與商業設計</small><a href="./guide.html">產品與整合指南</a></div>
+    <div class="hero">
+      <div>
+        <h1>從一筆提款詢問<span>讀懂 PRX</span></h1>
+        <p>玩家問「款項怎麼還沒到？」PRX 從這個問題出發，設計跨平台的客服工作台。接入提案從 NGSS3 起步，先驗證一件案能否從查證走到解決。</p>
+        <a class="button" href="#need">從需求開始</a>
+      </div>
+      <nav aria-label="章節總覽">
+        <ol class="hero-map">
+          <li><a href="#need"><span aria-hidden="true">01</span>玩家與客服遇到什麼問題？</a></li>
+          <li><a href="#business"><span aria-hidden="true">02</span>誰會買單，怎麼收費？</a></li>
+          <li><a href="#product"><span aria-hidden="true">03</span>產品怎麼分工？</a></li>
+          <li><a href="#ngss3"><span aria-hidden="true">04</span>第一個來源怎麼接？</a></li>
+          <li><a href="#future"><span aria-hidden="true">05</span>何時適合擴大投入？</a></li>
+          <li><a href="#demo"><span aria-hidden="true">06</span>現在的 Demo 能看什麼？</a></li>
+          <li><a href="#walkthrough"><span aria-hidden="true">07</span>功能走查</a></li>
+      <li><a href="#iam"><span aria-hidden="true">08</span>帳號與權限</a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</header>
+<div class="frame layout">
+  <nav class="index" aria-label="閱讀進度">
+    <p>章節</p>
+    <ol>
+      <li><a href="#need"><span aria-hidden="true">01</span>需求分析</a></li>
+      <li><a href="#business"><span aria-hidden="true">02</span>商業模式</a></li>
+      <li><a href="#product"><span aria-hidden="true">03</span>產品與架構</a></li>
+      <li><a href="#ngss3"><span aria-hidden="true">04</span>NGSS3 接入</a></li>
+      <li><a href="#future"><span aria-hidden="true">05</span>擴展條件</a></li>
+      <li><a href="#demo"><span aria-hidden="true">06</span>現有 Demo</a></li>
+      <li><a href="#walkthrough"><span aria-hidden="true">07</span>功能走查</a></li>
+      <li><a href="#iam"><span aria-hidden="true">08</span>帳號與權限</a></li>
+    </ol>
+  </nav>
+  <main>
+    <section class="chapter" id="need" aria-labelledby="need-title">
+      <div class="chapter-title"><span aria-hidden="true">01</span><h2 id="need-title">一則訊息背後，是一件待解決的事</h2></div>
+      <p class="lead">當查證要跨系統、處理要跨班別，接手的人需要知道查到了什麼、現在誰負責，以及何時再向玩家更新。</p>
+      <div class="example">
+        <blockquote>「我的提款顯示已受理，但銀行還沒收到。」</blockquote>
+        <p>示意情境。客服要先找到正確交易，弄清楚「已受理」代表的進度。</p>
+      </div>
+      <div class="rows">
+        <div><h3>玩家要知道下一步</h3><p>目前確認了什麼，何時會收到更新，仍有問題時從哪裡續問。</p></div>
+        <div><h3>客服要查對資料</h3><p>分清這次問的是哪一筆，並把來源、查證時間與回覆留在同一案。</p></div>
+        <div><h3>主管要看得見責任</h3><p>知道哪件快到期、卡在哪裡、誰在跟進，以及交班後由誰接手。</p></div>
+      </div>
+      <div class="disclosures">
+        <details id="topic-positioning"><summary>這個需求要怎麼驗證？</summary><div class="detail">
+          <p>找營運商、客服與主管回顧最近實際發生的案件，比較現有客服工具、後台與人工協調的做法。確認這類案件是否反覆發生、成本在哪裡、誰能決定採購。</p>
+          <p>如果現有流程已能查對證據、接續工作並追蹤承諾，就縮小切入範圍。現階段這是待驗證的需求假說。</p>
+        </div></details>
+      </div>
+      <p class="related"><span>延伸閱讀</span><a href="./guide.html#research">需求訪談與試點驗證</a></p>
+      <p class="bridge"><a href="#business">如果案件更容易處理，誰會為這個價值買單？</a></p>
+    </section>
+
+    <section class="chapter" id="business" aria-labelledby="business-title">
+      <div class="chapter-title"><span aria-hidden="true">02</span><h2 id="business-title">先驗證工作台的價值，再拓展通路</h2></div>
+      <p class="lead">建議保有獨立產品，先和營運商驗證客服團隊是否願意採用。若接入與支援可重複交付，再評估合作夥伴轉售或供應部分能力。</p>
+      <div class="money">
+        <strong>建議以基礎訂閱、工作容量和可核對用量計費</strong>
+        <p>工作區訂閱可包含基本席次或容量。訊息、AI 等變動成本按可核對用量設計，導入、維運與合作授權另外議定。採購者、付款者與使用者待試點確認。</p>
+      </div>
+      <div class="disclosures">
+        <details id="topic-routes"><summary>比較三種交付與銷售方式</summary><div class="detail">
+          <div class="pan" data-pan-label="三種交付與銷售方式比較表">
+          <table class="comparison">
+            <thead><tr><th scope="col">方式</th><th scope="col">什麼情況適合</th><th scope="col">要付出的代價</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">直售工作台</th><td>營運商要改善完整客服流程，可直接觀察使用、付費與續約。</td><td>要負擔銷售、導入及工作習慣轉換。</td></tr>
+              <tr><th scope="row">合作夥伴通路</th><td>平台已有營運商客群，可探索共同銷售、轉售或 OEM。</td><td>先談開票、分潤、版本、支援與事故責任。</td></tr>
+              <tr><th scope="row">供應部分能力</th><td>營運商保留既有客服系統，只需要查證或協作。</td><td>要約定案件以哪個系統為準，以及回寫、衝突與撤權由誰處理。</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div></details>
+        <details id="topic-pricing"><summary>試點要算哪些成本與成果？</summary><div class="detail">
+          <p>對照導入前後的單案人工時間、重開率與承諾達成。每個工作區再核算獲客、開通、來源適配、訊息、AI、支援與分潤，並記錄付費及續約意向。</p>
+          <p>如果未來測試 AI 成果計價，先定義解決、重開、人工接手、重複計費與申訴的口徑。正式價格與合作條件待取證。</p>
+        </div></details>
+      </div>
+      <p class="related"><span>延伸閱讀</span><a href="./guide.html#business">銷售通路、計費與成本</a></p>
+      <p class="bridge"><a href="#product">同一個產品要支援不同交付方式，核心該管哪些事？</a></p>
+    </section>
+
+    <section class="chapter" id="product" aria-labelledby="product-title">
+      <div class="chapter-title"><span aria-hidden="true">03</span><h2 id="product-title">入口可以不同，案件責任要一致</h2></div>
+      <p class="lead">客服在 PRX 管案件、交班和對客承諾。會員及交易以業務來源為準，訊息管道另行回報投遞結果。提款進度、送達與結案因此能各自追蹤。</p>
+      <figure class="figure">
+        <div class="pan" data-pan-label="產品責任分界圖">
+        <svg viewBox="0 0 960 344" role="img" aria-labelledby="arch-title arch-desc">
+          <title id="arch-title">PRX 產品責任分界</title>
+          <desc id="arch-desc">左側的獨立工作台或候選嵌入入口操作中間的 PRX 案件。右上業務來源提供唯讀證據，右下訊息管道提供收件與回執。</desc>
+          <defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 10 5 0 10Z"/></marker></defs>
+          <path class="edge" d="M276 96 H324 Q332 96 332 104 V136 Q332 144 340 144 H372" marker-end="url(#arch-arrow)"/>
+          <path class="edge edge-optional" d="M276 248 H324 Q332 248 332 240 V208 Q332 200 340 200 H372" marker-end="url(#arch-arrow)"/>
+          <path class="edge" d="M684 96 H636 Q628 96 628 104 V136 Q628 144 620 144 H588" marker-end="url(#arch-arrow)"/>
+          <path class="edge" d="M588 200 H620 Q628 200 628 208 V240 Q628 248 636 248 H684" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+          <rect class="node" x="40" y="52" width="236" height="88" rx="8"/>
+          <rect class="node" x="40" y="204" width="236" height="88" rx="8"/>
+          <rect class="focus-node" x="372" y="120" width="216" height="104" rx="8"/>
+          <rect class="node" x="684" y="52" width="236" height="88" rx="8"/>
+          <rect class="node" x="684" y="204" width="236" height="88" rx="8"/>
+          <g text-anchor="middle">
+            <text class="name" x="158" y="90">獨立工作台</text><text class="sub" x="158" y="119">完整客服流程</text>
+            <text class="name" x="158" y="242">其他入口</text><text class="sub" x="158" y="271">嵌入面板或查證 API</text>
+            <text class="name" x="480" y="165">PRX 案件</text><text class="sub" x="480" y="194">主責、協作、承諾</text>
+            <text class="name" x="802" y="90">業務來源</text><text class="sub" x="802" y="119">會員、交易、業務狀態</text>
+            <text class="name" x="802" y="242">訊息管道</text><text class="sub" x="802" y="271">收件、送出、回執</text>
+          </g>
+          <rect class="mask" x="600" y="60" width="76" height="24"/>
+          <text class="edge-label" x="606" y="78">唯讀證據</text>
+          <path class="edge edge-optional" d="M42 318 H72"/><text class="edge-label" x="84" y="323">後續入口提案</text>
+        </svg>
+        </div>
+        <figcaption>目標架構。工作區與案件權限由 PRX 驗證，來源與管道各自授權。轉售或集團管理身分不會自動取得案件內容。</figcaption>
+      </figure>
+      <section class="switcher" id="topic-data-ownership" data-switcher aria-labelledby="status-title">
+        <h3 class="switcher-title" id="status-title">同一筆提款，三種狀態</h3>
+        <div class="choices" role="group" aria-label="選擇要對照的狀態" hidden>
+          <button type="button" aria-controls="status-payment">來源交易</button>
+          <button type="button" aria-controls="status-delivery">訊息投遞</button>
+          <button type="button" aria-controls="status-case">服務案件</button>
+        </div>
+        <div aria-live="polite">
+          <article class="scenario" id="status-payment"><h3>支付方已受理</h3><p>由業務來源回報。客服可轉述查證結果，到帳時間仍要等來源確認。</p></article>
+          <article class="scenario" id="status-delivery"><h3>管道回報訊息已送達</h3><p>依據是訊息管道提供的回執。款項進度仍要向業務來源查證。</p></article>
+          <article class="scenario" id="status-case"><h3>待客服跟進</h3><p>由 PRX 記錄主責與承諾。玩家仍在等款項，可以沿用原案追問。</p></article>
+        </div>
+      </section>
+      <div class="disclosures">
+        <details id="topic-architecture"><summary>為什麼完整工作台與嵌入面板分開？</summary><div class="detail">
+          <p>完整頁面要讓客服同時處理待辦、對話、查證和交班，並由 PRX 維護自身版本。小型嵌入面板適合在既有後台顯示單項情境，例如查目前由誰負責。</p>
+          <p>接入既有客服系統時，雙方先約定案件主檔。業務來源帳號、員工登入和訊息管道身分須分別核對，才能連到正確工作區與案件。</p>
+        </div></details>
+        <details><summary>營運商怎麼配置工作區和模組？</summary><div class="detail">
+          <p>工作區按品牌與服務範圍管理成員及資料。客服與主管依職責取得操作權限。產品可依需求搭配客服、Bot、品牌外觀及受眾旅程，模組可分開評估及啟用。</p>
+        </div></details>
+      </div>
+      <p class="related"><span>延伸閱讀</span>
+        <a href="./guide.html#delivery">獨立工作台、嵌入與 API 比較</a>
+        <a href="./guide.html#ownership">資料與案件責任</a>
+        <a href="./guide.html#embed">限定嵌入設計</a>
+        <a href="./guide.html#api">API 與事件契約</a>
+      </p>
+      <p class="bridge"><a href="#ngss3">用 NGSS3 驗證這套分工，第一條路徑怎麼走？</a></p>
+    </section>
+
+    <section class="chapter" id="ngss3" aria-labelledby="ngss3-title">
+      <div class="chapter-title"><span aria-hidden="true">04</span><h2 id="ngss3-title">從 NGSS3 查一筆資料，走完一件案</h2></div>
+      <p class="lead">以第一個預期來源 NGSS3 建立可重用的接入驗收方式。先選一個測試工作區、一名客服和一種唯讀查詢，把身分、資料與責任逐一驗清楚。</p>
+      <figure class="figure">
+        <div class="pan" data-pan-label="NGSS3 首接流程圖">
+        <svg viewBox="0 0 960 204" role="img" aria-labelledby="start-title start-desc">
+          <title id="start-title">NGSS3 首接的正常路徑提案</title>
+          <desc id="start-desc">先從 NGSS3 進入 PRX，驗證員工的工作區與案件權限，再唯讀查證提款狀態，最後在 PRX 留下主責、回覆和追問。</desc>
+          <defs><marker id="start-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="arrowhead" d="M0 0 10 5 0 10Z"/></marker></defs>
+          <path class="edge" d="M232 100 H268" marker-end="url(#start-arrow)"/>
+          <path class="edge" d="M460 100 H496" marker-end="url(#start-arrow)"/>
+          <path class="edge" d="M688 100 H724" marker-end="url(#start-arrow)"/>
+          <rect class="node" x="40" y="52" width="192" height="96" rx="8"/>
+          <rect class="focus-node" x="268" y="52" width="192" height="96" rx="8"/>
+          <rect class="node" x="496" y="52" width="192" height="96" rx="8"/>
+          <rect class="node" x="724" y="52" width="196" height="96" rx="8"/>
+          <g text-anchor="middle">
+            <text class="name" x="136" y="95">從 NGSS3 進入</text><text class="sub" x="136" y="124">安全啟動 PRX 工作台</text>
+            <text class="name" x="364" y="95">驗證權限</text><text class="sub" x="364" y="124">員工、工作區與案件</text>
+            <text class="name" x="592" y="95">查證提款進度</text><text class="sub" x="592" y="124">唯讀來源，保留依據</text>
+            <text class="name" x="822" y="95">在 PRX 處理</text><text class="sub" x="822" y="124">主責、回覆、續問</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>候選流程。身分驗證及來源查詢的契約、權限與失敗行為需先共同確認。</figcaption>
+      </figure>
+
+      <div class="switcher" data-switcher aria-label="首接情境對照">
+        <div class="choices" role="group" aria-label="選擇首接情境" hidden>
+          <button type="button" aria-controls="source-ready">授權有效</button>
+          <button type="button" aria-controls="source-down">查不到來源</button>
+          <button type="button" aria-controls="source-revoked">授權已撤回</button>
+        </div>
+        <div aria-live="polite">
+          <article class="scenario" id="source-ready"><h3>有證據，才能給出可核對的進度</h3><p>來源回傳已受理，PRX 留下來源、時間和版本。客服可以告知已知進度，並約定下一次更新。</p></article>
+          <article class="scenario" id="source-down"><h3>來源未知，案件仍有主責</h3><p>查詢逾時時顯示目前無法確認。客服繼續處理仍有權限的案件，安排補查或交班，告知玩家何時更新。</p></article>
+          <article class="scenario" id="source-revoked"><h3>來源撤權後停止查詢與使用受限明細</h3><p>PRX 重新檢查可見範圍，畫面與 AI 草稿都須遵守。仍有案件權限的客服可保留跟進責任，改由具權限者查證。</p></article>
+        </div>
+      </div>
+
+      <div class="disclosures">
+        <details id="topic-phase-zero"><summary>接入之前，各方要準備什麼？</summary><div class="detail">
+          <dl><dt>NGSS3</dt><dd>提供去識別的員工、租戶與品牌範例，說明唯讀介面、狀態語義、錯誤、事件與撤權方式。</dd>
+          <dt>PRX</dt><dd>盤點能力差距，確認工作區成員資格、案件授權、可保留的資料與稽核方式，列出待查項目。</dd>
+          <dt>營運商</dt><dd>確認測試問題、資料用途、試點窗口、付款與事故責任。三方同意一條可重跑的驗收路徑。</dd></dl>
+        </div></details>
+        <details id="topic-launch"><summary>怎麼確保進到正確的工作區？</summary><div class="detail">
+          <p>建議從 NGSS3 安全啟動獨立頁面，由可信服務端驗證員工及短效啟動資訊。PRX 另外核對成員資格、品牌、用途與動作。登入技術待確認。</p>
+          <p>驗收停權、錯租戶、過期連結、跨品牌同名與查詢結果晚到。瀏覽器傳來的品牌或會員識別須先查驗。憑證由可信服務端管理。</p>
+        </div></details>
+        <details id="topic-vertical-slice"><summary>第一件案做到什麼才算通過？</summary><div class="detail">
+          <p>用一種唯讀查詢走完接案、查證、分派主責、必要的交班、回覆及續問。另驗來源斷線、撤權和晚到結果，確保資料不足時客服知道怎麼繼續。</p>
+          <p>以可重跑的驗收記錄區分合成、契約與授權環境的證據。NGSS3 接入與試點目前仍待驗證。</p>
+        </div></details>
+      </div>
+      <p class="related"><span>延伸閱讀</span>
+        <a href="./guide.html#ngss3">NGSS3 接入準備與注意事項</a>
+        <a href="./guide.html#sso">SSO 方案與撤權流程</a>
+        <a href="./guide.html#deeplinks">NGSS3 深層連結入口與去向</a>
+      </p>
+      <p class="bridge"><a href="#future">這條路徑跑通後，哪些證據才值得擴大投入？</a></p>
+    </section>
+
+    <section class="chapter" id="future" aria-labelledby="future-title">
+      <div class="chapter-title"><span aria-hidden="true">05</span><h2 id="future-title">先證明能維運，再證明能複製</h2></div>
+      <p class="lead">以下是建議的投入門檻。當可靠性、跨來源適配與經濟性分別有證據，再選擇嵌入、合作通路或能力 API。</p>
+      <ol class="gates">
+        <li><details id="topic-scale"><summary><strong>把單一來源做穩</strong><small>重送、亂序、失聯與撤權可追查</small></summary><div class="detail">
+          <p>記錄連線支援的能力、權限、版本與健康狀態。能驗證事件來源、去重、對帳，並區分受理、完成及未知，才評估擴展連線。</p>
+        </div></details></li>
+        <li><details><summary><strong>驗證第二個來源</strong><small>查清共用流程與每次適配成本</small></summary><div class="detail">
+          <p>挑一個識別規則、狀態或事件方式不同的來源，確認同一案件流程能共用多少。若授權、識別或狀態語義差異過大，先修正核心分工，再評估限定嵌入。</p>
+        </div></details></li>
+        <li><details><summary><strong>選擇可持續的交付方式</strong><small>有採用、付費與支援成本的證據</small></summary><div class="detail">
+          <p>依實際開通、單案人工時間、重開、失約、支援與續約情況，決定先做直售、轉售或能力供應。合作前約定資料責任、版本、事故支援與退出方式。</p>
+        </div></details></li>
+      </ol>
+      <div class="disclosures">
+        <details><summary>Bot、外觀與旅程可以怎麼發展？</summary><div class="detail">
+          <p>Telegram Bot 可優先探索自助查詢與真人轉接，讓客服能接續案件。品牌外觀與受眾旅程依各自用途、授權及成本驗證，可獨立選用。知識與 AI 先協助客服查證和擬稿，由人審閱。</p>
+        </div></details>
+      </div>
+      <p class="related"><span>延伸閱讀</span>
+        <a href="./guide.html#platforms">如何接入第二個平台</a>
+        <a href="./guide.html#rollout">擴展與驗收門檻</a>
+      </p>
+      <p class="bridge"><a href="#demo">回到這筆提款詢問，到 Demo 看客服怎麼處理。</a></p>
+    </section>
+
+    <section class="chapter" id="demo" aria-labelledby="demo-title">
+      <div class="chapter-title"><span aria-hidden="true">06</span><h2 id="demo-title">先選一種工作，再看這一案</h2></div>
+      <p class="lead">Demo 工具箱依任務列出 8 種工作。切換情境前會彈窗確認，避免意外清除同 Session 操作與草稿；已就緒情境可直接續辦。工具箱預設只顯示該情境引導工具，亦可無損切換至進階測試工具。本機執行 <code>npm run dev</code> 後開啟 <a href="http://127.0.0.1:5173/#/demo">127.0.0.1:5173/#/demo</a>。</p>
+      <ol class="gates" id="mission-control">
+        <li><details id="topic-queue" open><summary><strong>待回覆</strong><small>客服 1 · Alex Chen 的 Web IM</small></summary><div class="detail">
+          <p>對話區可以直接輸入。公開回覆與內部紀錄共用同一個輸入區，切換後才送出。</p>
+          <p class="bridge"><a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=reply" target="_blank" rel="noopener">線上已發布情境</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=reply">本機試用</a></p>
+        </div></details></li>
+        <li><details id="topic-handoff"><summary><strong>待接受的交班</strong><small>客服 2 · 林小嶼</small></summary><div class="detail">
+          <p>下一步是接受交班。要看原主責，按「看原主責」可在同一頁切換視角，不會重置情境。</p>
+          <p class="bridge"><a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=handoff" target="_blank" rel="noopener">線上已發布情境</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=handoff">本機試用</a></p>
+        </div></details></li>
+        <li><details id="topic-player-context"><summary><strong>來源現在不能查</strong><small>客服 1 · 來源離線</small></summary><div class="detail">
+          <p>標題提示來源無法查驗，右側停在快取資料，附技術群組模擬工具。不要把離線資料當成最新帳況。</p>
+          <p class="bridge"><a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=source" target="_blank" rel="noopener">線上已發布情境</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=source">本機試用</a></p>
+        </div></details></li>
+        <li><details id="topic-closeout"><summary><strong>其餘五種</strong><small>改時間、請同事、補一件、保護中、誰卡住了</small></summary><div class="detail">
+          <p>前七項為第一線客服日常任務，第八項為主管跨案追蹤看板：</p>
+          <ul>
+            <li><strong>要改對客時間</strong>（客服 1）：承諾改期與外部系統轉交，看下一步與期限。（<a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=promise" target="_blank" rel="noopener">線上已發布</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=promise">本機試用</a>）</li>
+            <li><strong>請同事看</strong>（客服 1）：技術支援請教，主責不轉移，可查看受邀同事視角。（<a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=consult" target="_blank" rel="noopener">線上已發布</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=consult">本機試用</a>）</li>
+            <li><strong>事件批次回覆</strong>（客服 1）：收件匣多選批次處理，支援事件通報與統一回覆。（<a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=batch" target="_blank" rel="noopener">線上已發布</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=batch">本機試用</a>）</li>
+            <li><strong>TG 綁定與選單</strong>（服務助手）：Telegram 5 個接待選單與帳號綁定通道。（<a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=bot" target="_blank" rel="noopener">線上已發布</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=bot">本機試用</a>）</li>
+            <li><strong>誰卡住了</strong>（主管）：主管跨案案件區（CaseArea），鳥瞰卡住與即將到期案件。（<a href="https://mikac05.github.io/PRX-Demo/#/demo?situation=stuck" target="_blank" rel="noopener">線上已發布</a> ｜ <a href="http://127.0.0.1:5173/#/demo?situation=stuck">本機試用</a>）</li>
+          </ul>
+        </div></details></li>
+      </ol>
+      <div class="disclosures">
+        <details id="demo-exceptions"><summary>進一步看客服特色與例外情境</summary><div class="detail">
+          <dl>
+            <dt id="topic-resume">切案與草稿</dt><dd>試著寫 A 案草稿、切到 B 案，再回 A 案。公開回覆與內部備註各有草稿。</dd>
+            <dt id="topic-sla">服務時計</dt><dd>合成新規則採 24/7 服務日曆，首次有效回覆 15 分鐘、後續 30 分鐘、解決 4 小時。客服須明確標記有效回覆。</dd>
+            <dt id="topic-agent-tools">命令面板與巨集</dt><dd>使用 Ctrl+K 或 Cmd+K 找案件、知識及可用操作。巨集缺少可信欄位時會阻擋加入，並保留原稿。</dd>
+            <dt id="topic-protection">玩家保護</dt><dd>可從 Demo 工具的新人演練查看合成保護情境。保護確認後，一般公開回覆受限，仍可預覽適用的保護回覆。</dd>
+          </dl>
+        </div></details>
+        <details id="topic-evidence"><summary>目前的展示能驗證到哪裡？</summary><div class="detail">
+          <p>可以討論操作是否看得懂、來源未知怎麼呈現、交班與續問如何銜接。角色、來源、AI 與發送都是合成模擬。正式 NGSS3、對外投遞、真人使用成效與商務試點仍待另外驗證。</p>
+        </div></details>
+      </div>
+      <div class="demo-action">
+        <a class="button" href="https://mikac05.github.io/PRX-Demo/#/demo" target="_blank" rel="noopener">開啟線上已發布 Demo（新分頁）</a>
+        <a class="button" href="http://127.0.0.1:5173/#/demo" target="_blank" rel="noopener">開啟本機 Demo</a>
+        <span>線上展示為已發布版本（不代表本次本機修改已部署）；展示資料皆為合成模擬。</span>
+      </div>
+      <p class="bridge">例外功能在下一章，不是進入 Demo 的第一步。</p>
+      <p class="bridge"><a href="#walkthrough">接著依清單，逐項走查 Demo 功能。</a></p>
+      <p class="related"><span>延伸閱讀</span><a href="./guide.html#demo">Demo 走查步驟與適用範圍</a></p>
+    </section>
+<!-- walkthrough:chapter -->
+    <section class="chapter" id="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="chapter-title"><span aria-hidden="true">07</span><h2 id="walkthrough-title">32 項客服功能，逐一走查</h2></div>
+      <p class="lead">與 Demo 工具箱的「功能走查」同一份清單（資料同源）。先從 8 種日常工作進入 Demo；這裡是備查：每項標著日常入口，展開看操作流程。需要切換情境或示範身份時，使用 Demo 工具箱，情境重置會先經確認。</p>
+      <div class="demo-action">
+        <a class="button" href="https://mikac05.github.io/PRX-Demo/#/demo" target="_blank" rel="noopener">開啟合成 Demo（新分頁）</a>
+        <span>展開各項查看操作流程；全部畫面為合成資料。</span>
+      </div>
+<div class="walk-group">
+        <h3>核心 A · 工作總覽</h3>
+        <ol class="walk">
+          <li><details id="feature-1"><summary><strong>#1 我的工作</strong><small>待辦按工作項列出；同客戶多案按案號分組，顯示最緊急一項＋另有 N 項。</small></summary><div class="detail"><p class="daily">日常入口：誰卡住了</p><ol class="steps">
+              <li>開「我的工作」。</li>
+              <li>瀏覽按緊急度排好的工作項。</li>
+              <li>點一項進入案件處理。</li>
+              <li>處理完回來，列表自動更新。</li>
+            </ol></div></details></li>
+          <li><details id="feature-2"><summary><strong>#2 儲存視圖與篩選</strong><small>四個預設視圖：需我處理／即將到期／等待外部或同事／全部案件；篩選條件會記住。</small></summary><div class="detail"><p class="daily">日常入口：誰卡住了</p><ol class="steps">
+              <li>點視圖標籤，列表即時切換。</li>
+              <li>再按範圍（我的、待認領、團隊）與狀態細篩。</li>
+              <li>切換其他頁面再回來，確認篩選仍在。</li>
+            </ol></div></details></li>
+          <li><details id="feature-3"><summary><strong>#3 待我回應</strong><small>一欄收攏交班邀請、派單邀請、查證待處理；已逾時標「已逾時 · 檢視原案」。</small></summary><div class="detail"><p class="daily">日常入口：待接受的交班</p><ol class="steps">
+              <li>開「待我回應」。</li>
+              <li>看標籤區分種類。</li>
+              <li>點一列直達原案對應位置處理。</li>
+            </ol></div></details></li>
+          <li><details id="feature-4"><summary><strong>#4 案件追蹤</strong><small>跨案件看板：未結／我負責／需要協助／全部；每卡顯示管道、狀態、追蹤是否逾時。</small></summary><div class="detail"><p class="daily">日常入口：誰卡住了</p><ol class="steps">
+              <li>開「案件追蹤」。</li>
+              <li>選篩選。</li>
+              <li>鳥瞰哪些案卡住。</li>
+              <li>點卡進入處理。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>核心 B · 回覆</h3>
+        <ol class="walk">
+          <li><details id="feature-8"><summary><strong>#8 公開回覆／內部紀錄分隔</strong><small>同一個輸入框切換「公開回覆」與「內部紀錄」；公開的才傳給客戶。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>確認頂部模式（公開／內部）。</li>
+              <li>輸入內容。</li>
+              <li>Ctrl+Enter 送出（Esc 取消匯入）。</li>
+              <li>內部紀錄進時間軸但標示為內部。</li>
+            </ol></div></details></li>
+          <li><details id="feature-9"><summary><strong>#9 按案件隔離的草稿</strong><small>每案公開／內部草稿各自獨立；A 案打一半去看 B 案，回來還在。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>A 案輸入不送出。</li>
+              <li>切 B 案輸入。</li>
+              <li>切回 A 案，兩邊草稿各自保留。</li>
+              <li>分別送出。</li>
+            </ol></div></details></li>
+          <li><details id="feature-10"><summary><strong>#10 回覆模板</strong><small>搜尋、分類、收藏、最近使用；變數自動帶入；無法確認的欄位會被擋下。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>按發話區的「回覆模板」。</li>
+              <li>搜尋或瀏覽分類。</li>
+              <li>預覽內容與變數。</li>
+              <li>插入草稿，審閱後送出。</li>
+            </ol></div></details></li>
+          <li><details id="feature-11"><summary><strong>#11 命令列</strong><small>Ctrl／Cmd+K 喚起：切模式、開請教、跳案件、開知識；無權限指令顯示原因。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>按 Ctrl+K（Mac 為 Cmd+K）。</li>
+              <li>輸入關鍵字。</li>
+              <li>選動作或案件，直接執行或跳轉。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>核心 C · 時限與承諾</h3>
+        <ol class="walk">
+          <li><details id="feature-5"><summary><strong>#5 等待對象章</strong><small>案件在等誰一眼標籤：玩家補件／第三方來源／同事接班；暫停中加註。</small></summary><div class="detail"><p class="daily">日常入口：外部系統轉交</p><ol class="steps">
+              <li>不用操作，開案即見。</li>
+              <li>掃過列表，確認等待中案件卡在哪。</li>
+            </ol></div></details></li>
+          <li><details id="feature-6"><summary><strong>#6 服務水準協議</strong><small>每案取「下一個到期的時計」：逾期紅、即將到期黃、正常、已暫停、已結案。</small></summary><div class="detail"><p class="daily">日常入口：外部系統轉交</p><ol class="steps">
+              <li>掃列表看顏色。</li>
+              <li>點徽章或進案看時限詳情（定義、規則、起點、完成證據、暫停紀錄）。</li>
+            </ol></div></details></li>
+          <li><details id="feature-16"><summary><strong>#16 四種服務時計</strong><small>首次回覆、後續回覆、解決、對客承諾四條時計；歷史案件起點不足會標示。</small></summary><div class="detail"><p class="daily">日常入口：外部系統轉交</p><ol class="steps">
+              <li>進案開時限詳情。</li>
+              <li>看四條各剩多少、誰負責。</li>
+              <li>該回的回、該暫停的暫停。</li>
+            </ol></div></details></li>
+          <li><details id="feature-17"><summary><strong>#17 承諾改期</strong><small>更改回覆時間：選新時間、填內部原因，再加入對話區回覆；確認送出後才改期。</small></summary><div class="detail"><p class="daily">日常入口：外部系統轉交</p><ol class="steps">
+              <li>按「更改回覆時間」，選新時間。</li>
+              <li>填內部原因（僅團隊可見），按「加入回覆」。</li>
+              <li>有舊草稿時，選合併、取代或取消。</li>
+              <li>在對話區編輯說明並送出；投遞待確認時原時間不變並保留草稿。</li>
+            </ol></div></details></li>
+          <li><details id="feature-18"><summary><strong>#18 時限暫停／恢復</strong><small>時限詳情裡的暫停表單（寫原因）與恢復鈕；交班中的案件不給暫停。</small></summary><div class="detail"><p class="daily">日常入口：外部系統轉交</p><ol class="steps">
+              <li>確認有合法等待原因。</li>
+              <li>寫原因暫停解決時計。</li>
+              <li>可用 Demo 工具「快進 15 分鐘」觀察暫停效果。</li>
+              <li>原因消失後恢復，紀錄留存備查。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>核心 D · 回到現場</h3>
+        <ol class="walk">
+          <li><details id="feature-7"><summary><strong>#7 續辦提醒</strong><small>切回案件時自動比對上次離開標記：多了幾則訊息、時計變化、來源更新。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>在 A 案建立離開時的脈絡。</li>
+              <li>A→B→C→A 切回 A 案。</li>
+              <li>看到提醒，點開看差異。</li>
+              <li>繼續處理。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>核心 E · 安全底線</h3>
+        <ol class="walk">
+          <li><details id="feature-20"><summary><strong>#20 玩家來源狀態列</strong><small>來源五種狀態＋連線三態，每種講清楚原因；受限或離線時不硬答。</small></summary><div class="detail"><p class="daily">日常入口：來源現在不能查</p><ol class="steps">
+              <li>切換到「來源故障」情境。</li>
+              <li>開案即見來源狀態變化。</li>
+              <li>改用查證（#13）或等恢復，不硬答。</li>
+            </ol></div></details></li>
+          <li><details id="feature-21"><summary><strong>#21 個資遮罩欄位</strong><small>同一欄位依權限五種長相；看到鎖頭可按「請人查證」直達查證流程。</small></summary><div class="detail"><p class="daily">日常入口：來源現在不能查</p><ol class="steps">
+              <li>以摘要權限身分開案。</li>
+              <li>找到受限欄位（鎖頭）。</li>
+              <li>按「請人查證」進查證流程。</li>
+              <li>結果回來帶入草稿。</li>
+              <li>再切回明細權限身分對照同一欄位。</li>
+            </ol></div></details></li>
+          <li><details id="feature-22"><summary><strong>#22 來源查證工作卡</strong><small>「有明細權限＋已核實＋來源在線」三條件都滿足才出現；條件不符整個不渲染。</small></summary><div class="detail"><p class="daily">日常入口：來源現在不能查</p><ol class="steps">
+              <li>以明細權限身分開案。</li>
+              <li>來源在線時查看進階查證操作。</li>
+              <li>切換情境或身分，確認條件不符時卡片不出現。</li>
+            </ol></div></details></li>
+          <li><details id="feature-30"><summary><strong>#30 玩家保護橫幅</strong><small>玩家自我排除生效時置頂橫幅；保護中某些回覆被擋下並顯示替代文案。</small></summary><div class="detail"><p class="daily">日常入口：TG 綁定與選單</p><ol class="steps">
+              <li>在 Demo 工具箱展開「玩家保護（RG）」。</li>
+              <li>為合成玩家觸發保護事件並確認生效。</li>
+              <li>開該玩家案件，看到橫幅。</li>
+              <li>照橫幅指示應對；被擋的回覆改用合規說法。</li>
+            </ol></div></details></li>
+          <li><details id="feature-31"><summary><strong>#31 角色權限閘門</strong><small>按角色與工作區決定可用功能；不可用時顯示原因，不靜默消失。</small></summary><div class="detail"><p class="daily">日常入口：TG 綁定與選單</p><ol class="steps">
+              <li>切換到無客服權限的示範身份。</li>
+              <li>點到無權功能，看到原因說明。</li>
+              <li>改用請教或改派找有權的人。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組一 · 內部協作</h3>
+        <ol class="walk">
+          <li><details id="feature-12"><summary><strong>#12 內部請教</strong><small>案件上「請教」按鈕；對方回覆後出現未讀數；客戶看不到，不移轉主責。</small></summary><div class="detail"><p class="daily">日常入口：請同事看</p><ol class="steps">
+              <li>按「請教」，選對象、寫問題、設回覆期限。</li>
+              <li>送出後，另開後台分頁切到受邀同事，在待辦看到「待我處理」。</li>
+              <li>對方接受並回覆（可附對客建議）。</li>
+              <li>回到原案，按鈕出現未讀數，展開查看。</li>
+              <li>對客建議一鍵帶入草稿，審閱後送出。</li>
+              <li>分支：對方可婉拒（寫原因）、我方可取消、可移交新主責。</li>
+            </ol></div></details></li>
+          <li><details id="feature-13"><summary><strong>#13 技術查證</strong><small>查證面板：查詢項目、技術隊列、回報期限；結果先核對再帶入草稿。</small></summary><div class="detail"><p class="daily">日常入口：來源現在不能查</p><ol class="steps">
+              <li>明細權限不足時（或從 #21 鎖頭直達）。</li>
+              <li>選查詢項目＋技術隊列＋期限送出。</li>
+              <li>在 Demo 工具箱展開「技術群模擬」回報結果。</li>
+              <li>結果回原案，核對後帶入回覆草稿。</li>
+              <li>可補充追問、可取消。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組二 · 主責異動</h3>
+        <ol class="walk">
+          <li><details id="feature-14"><summary><strong>#14 交班</strong><small>交班卡：摘要、接班人、接受期限、追蹤期限；對方接受前原主責仍負責。</small></summary><div class="detail"><p class="daily">日常入口：待接受的交班</p><ol class="steps">
+              <li>切到「主管交班」情境。</li>
+              <li>發起交班：寫摘要、選對象、設接受期限。</li>
+              <li>另開後台分頁切到接班人，在待辦接受或退回（寫理由）。</li>
+              <li>回到原案對照接受前後的主責顯示。</li>
+              <li>原主責或有分派權者可撤回、改派。</li>
+            </ol></div></details></li>
+          <li><details id="feature-15"><summary><strong>#15 派單</strong><small>無主案件待接佇列＋系統推薦接單人；主管可直接指定，也可調值班表。</small></summary><div class="detail"><p class="daily">日常入口：誰卡住了</p><ol class="steps">
+              <li>以主管身分開啟待接佇列。</li>
+              <li>看推薦理由（能中文、當班中、有容量）。</li>
+              <li>直接指定接單人。</li>
+              <li>被指定者在待辦接受或退回（寫理由）。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組三 · 知識與模板</h3>
+        <ol class="walk">
+          <li><details id="feature-25"><summary><strong>#25 知識庫</strong><small>知識工作區：全文搜尋、狀態篩選；草稿→待覆核→已發布，可退回修訂、可撤回。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>開知識工作區。</li>
+              <li>搜尋找答案，開文章看內容與版本。</li>
+              <li>有權者新增／編輯（走覆核才發布）。</li>
+              <li>撤回下架問題版本。</li>
+            </ol></div></details></li>
+          <li><details id="feature-24"><summary><strong>#24 知識引用</strong><small>材料面板的「知識與指引」段：引用保留版本掛為案件依據；問題版本會被擋。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>在材料面板搜尋案件知識。</li>
+              <li>引用，保留版本掛為依據。</li>
+              <li>要轉對客走模板或手寫，不直接張貼內部指引。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組四 · AI 助理</h3>
+        <ol class="walk">
+          <li><details id="feature-26"><summary><strong>#26 助理（唯讀）</strong><small>摘要、知識查詢、回覆草稿、交班摘要四用途；按「採用」才進草稿，不是寄出。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>開助理面板，選用途。</li>
+              <li>輸問題（知識查詢可選對客／內部）。</li>
+              <li>產生後檢視內容與依據。</li>
+              <li>採用匯入公開草稿，再審閱才送出；或複製交班摘要。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組五 · 客戶補件</h3>
+        <ol class="walk">
+          <li><details id="feature-23"><summary><strong>#23 補件請求與繳交</strong><small>客服寫目的發要求（一小時效期）；客戶只看到待補事項＋提供範例鈕。</small></summary><div class="detail"><p class="daily">日常入口：事件批次回覆</p><ol class="steps">
+              <li>客服側寫目的發補件要求。</li>
+              <li>另開用戶端分頁，客戶看到待補事項。</li>
+              <li>按「提供範例」繳交（合成範例，不收真實文件）。</li>
+              <li>客服審核：通過或退件（寫原因）。</li>
+              <li>逾期可重提。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組六 · 品質與衡量</h3>
+        <ol class="walk">
+          <li><details id="feature-27"><summary><strong>#27 品質檢視</strong><small>主管選案開品質工作：三維打分＋評語＋掛證據；被檢視者可申訴。</small></summary><div class="detail"><p class="daily">日常入口：誰卡住了</p><ol class="steps">
+              <li>以主管身分選案件。</li>
+              <li>打分（正確／清晰／負責感）＋寫評語＋掛證據。</li>
+              <li>送出後切到被檢視者查看／申訴。</li>
+              <li>教練跟進。</li>
+            </ol></div></details></li>
+          <li><details id="feature-19"><summary><strong>#19 時限指標報表</strong><small>各時計達標率（分子／分母）、待辦數、暫停數，可下鑽到案件；依權限顯示。</small></summary><div class="detail"><p class="daily">日常入口：誰卡住了</p><ol class="steps">
+              <li>以主管身分開報表。</li>
+              <li>看總覽。</li>
+              <li>展開某時計，下鑽到具體案件處理。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組七 · 事件公告</h3>
+        <ol class="walk">
+          <li><details id="feature-28"><summary><strong>#28 事件公告與對客話術</strong><small>影響多案的事件卡：工作區公告＋核准後可用的對客話術、更新時間、進度。</small></summary><div class="detail"><p class="daily">日常入口：誰卡住了</p><ol class="steps">
+              <li>以主管身分建事件：名稱、服務、供應商、公告、對客話術、更新時間。</li>
+              <li>客服看到工作區頂端公告橫幅。</li>
+              <li>連結到手頭案件。</li>
+              <li>話術由「回覆模板」選單取得並插入草稿。</li>
+              <li>主管更新進度或結案；修正後舊引用送出時會被擋。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+<div class="walk-group">
+        <h3>群組八 · 客戶聲音與成長</h3>
+        <ol class="walk">
+          <li><details id="feature-29"><summary><strong>#29 客戶評分</strong><small>結案後玩家評：星等＋已解決／仍未解決＋評語；可更新、可撤回。</small></summary><div class="detail"><p class="daily">日常入口：待回覆</p><ol class="steps">
+              <li>另開用戶端分頁，選已結案客戶。</li>
+              <li>先選解決結果；已解決才出現 1–5 星。</li>
+              <li>送出評分與意見。</li>
+              <li>客服側看統計與評語；低分案件回頭檢視。</li>
+              <li>可更新或撤回，留版本紀錄。</li>
+            </ol></div></details></li>
+          <li><details id="feature-32"><summary><strong>#32 新手訓練</strong><small>闖關式教學：首案生命週期→視圖切換→多案草稿隔離→協作→時限認知。</small></summary><div class="detail"><p class="daily">日常入口：例外，不屬 8 種工作</p><ol class="steps">
+              <li>按下方按鈕開啟 Day-1 訓練。</li>
+              <li>選關卡，照步驟在真實介面操作。</li>
+              <li>完成。老手可跳關，入口常駐 Demo 工具。</li>
+            </ol></div></details></li>
+        </ol>
+      </div>
+      <div class="disclosures">
+        <details id="walkthrough-scope"><summary>這份清單的範圍與限制</summary><div class="detail">
+          <p>清單涵蓋 32 項合成 Demo 功能，與 docs/SUPPORT-FEATURES-REVIEW.md 及 Demo 工具箱同源維護。角色、來源、AI、投遞與事件都是模擬；清單操作不證明真實服務、真人可用性或正式環境行為。</p>
+        </div></details>
+      </div>
+      <p class="bridge"><a href="#demo">回看這筆提款詢問的主線走法。</a></p>
+    </section>
+<!-- /walkthrough:chapter -->
+<!-- iam:chapter -->
+    <section class="chapter iam-overview" id="iam" aria-labelledby="iam-title">
+      <div class="chapter-title"><span aria-hidden="true">08</span><h2 id="iam-title">帳號與權限系統</h2></div>
+      <p class="lead">登入只回答「你是誰」；能不能看來源資料，每查一次算一次：你的角色 × 手上的案件 × 來源 Grant（要 ACTIVE、版次也要對），三關全過才放行。</p>
+      <div class="demo-action">
+        <a class="button" href="#demo">回 Demo 看登入演示</a>
+        <span>Demo 目前只開放 PRX 獨立登入；NGSS3 SSO 與雙綁是規劃選項。授權狀態可在 Demo 工具箱切換。</span>
+      </div>
+      <figure class="figure iam-diagram">
+        <div class="pan" data-pan-label="帳號與權限架構圖">
+        <svg viewBox="0 0 960 500" role="img" aria-labelledby="iam-diagram-title iam-diagram-desc">
+          <title id="iam-diagram-title">帳號與權限雙路徑架構圖</title>
+          <desc id="iam-diagram-desc">報到這條路：從使用者經規劃中的 NGSS3 SSO 對到 PRX 成員，Demo 目前只有 PRX 獨立登入；查資料這條路：政策跟來源 Grant 都點頭，才經模擬 Gateway 吐出你能看的欄位；管理員的 JWT 誰都不借；前端不直連來源。</desc>
+          <defs>
+            <marker id="iam-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#5d5670" />
+            </marker>
+            <marker id="iam-arrow-bridge" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#6045df" />
+            </marker>
+            <marker id="iam-arrow-read" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#4930ba" />
+            </marker>
+            <pattern id="iam-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e3ddf2" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="960" height="500" fill="url(#iam-grid)" />
+          <line x1="140" y1="216" x2="235" y2="140" stroke="#6045df" stroke-width="2" marker-end="url(#iam-arrow-bridge)" />
+          <text x="178" y="170" class="edge-label" text-anchor="middle">跳過去驗</text>
+          <line x1="402" y1="114" x2="448" y2="114" stroke="#6045df" stroke-width="2" marker-end="url(#iam-arrow-bridge)" />
+          <text x="425" y="106" class="edge-label" text-anchor="middle">對到人</text>
+          <line x1="140" y1="280" x2="235" y2="320" stroke="#4930ba" stroke-width="2" marker-end="url(#iam-arrow-read)" />
+          <text x="178" y="306" class="edge-label" text-anchor="middle">直接進</text>
+          <line x1="500" y1="148" x2="380" y2="298" stroke="#4930ba" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#iam-arrow-read)" />
+          <text x="452" y="222" class="edge-label" text-anchor="middle">範圍＋綁定</text>
+          <line x1="402" y1="340" x2="448" y2="340" stroke="#4930ba" stroke-width="2" marker-end="url(#iam-arrow-read)" />
+          <text x="425" y="332" class="edge-label" text-anchor="middle">兩邊都點頭</text>
+          <line x1="640" y1="340" x2="686" y2="340" stroke="#4930ba" stroke-width="2" marker-end="url(#iam-arrow-read)" />
+          <rect x="24" y="216" width="140" height="64" rx="8" class="node" />
+          <text x="94" y="242" class="name" text-anchor="middle">使用者</text>
+          <text x="94" y="264" class="sub" text-anchor="middle">瀏覽器操作</text>
+          <rect x="212" y="80" width="190" height="68" rx="8" class="node" />
+          <text x="307" y="106" class="name" text-anchor="middle">NGSS3 SSO</text>
+          <text x="307" y="128" class="sub" text-anchor="middle">規劃中・不收密碼</text>
+          <rect x="450" y="80" width="190" height="68" rx="8" class="focus-node" />
+          <text x="545" y="106" class="name" text-anchor="middle">成員映射</text>
+          <text x="545" y="128" class="sub" text-anchor="middle">工作區成員資格</text>
+          <rect x="688" y="80" width="190" height="68" rx="8" fill="#ffffff" stroke="#be123c" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="783" y="106" class="name" text-anchor="middle">管理員 JWT</text>
+          <text x="783" y="128" class="sub" text-anchor="middle">誰都不借</text>
+          <rect x="212" y="300" width="190" height="80" rx="8" class="focus-node" />
+          <text x="307" y="326" class="name" text-anchor="middle">政策交集</text>
+          <text x="307" y="348" class="sub" text-anchor="middle">角色×案件×欄位</text>
+          <rect x="450" y="300" width="190" height="80" rx="8" class="node" />
+          <text x="545" y="326" class="name" text-anchor="middle">來源 Grant</text>
+          <text x="545" y="348" class="sub" text-anchor="middle">ACTIVE＋版次</text>
+          <rect x="688" y="300" width="190" height="80" rx="8" class="node" />
+          <text x="783" y="326" class="name" text-anchor="middle">模擬 Gateway</text>
+          <text x="783" y="348" class="sub" text-anchor="middle">只吐能看的</text>
+          <text x="480" y="428" class="edge-label" text-anchor="middle">登入成功 ≠ 看得到；一關沒過就擋下；前端不直連來源。</text>
+          <line x1="300" y1="462" x2="340" y2="462" stroke="#6045df" stroke-width="3" />
+          <text x="348" y="467" class="edge-label">報到這條路</text>
+          <line x1="480" y1="462" x2="520" y2="462" stroke="#4930ba" stroke-width="3" />
+          <text x="528" y="467" class="edge-label">查資料這條路</text>
+          <line x1="660" y1="462" x2="700" y2="462" stroke="#be123c" stroke-width="3" stroke-dasharray="6 4" />
+          <text x="708" y="467" class="edge-label">JWT 誰都不借</text>
+        </svg>
+        </div>
+        <figcaption>兩條路分開走：紫色管報到（你是誰），深紫管查資料（能不能看——政策跟 Grant 都要點頭）；登入成功不代表看得到；管理員的 JWT 誰都不借。</figcaption>
+      </figure>
+      <ul class="iam-legend">
+        <li><span class="swatch" aria-hidden="true"></span>報到這條路</li>
+        <li><span class="swatch read" aria-hidden="true"></span>查資料這條路</li>
+        <li><span class="swatch deny" aria-hidden="true"></span>JWT 誰都不借</li>
+      </ul>
+<h3 class="iam-subhead">五種人，對號入座：找到自己，照三步走</h3>
+      <ul class="iam-identities">
+        <li class="iam-card">
+          <h4>PRX-only 客服</h4>
+          <p class="iam-can">不用 NGSS3 帳號，直接選人進來開工。</p>
+          <ol>
+            <li>選入口與帳號後登入，直接開工（PRX 獨立登入）。</li>
+            <li>要查來源資料前，先看 Grant 是不是 ACTIVE、版次對不對。</li>
+            <li>被擋下來就去看授權進度等核准，別拿舊資料當證據。</li>
+          </ol>
+          <p class="iam-denied">被擋住？去下表找「來源還沒點頭」那一列。</p>
+        </li>
+        <li class="iam-card">
+          <h4>客服主管</h4>
+          <p class="iam-can">管自己範圍內的核准跟轉派，不碰來源那端的審批。</p>
+          <ol>
+            <li>先看這筆查詢是不是落在你的範圍跟案件裡。</li>
+            <li>照流程核准或轉出去，來源的 Grant 不歸你批。</li>
+            <li>被擋就調範圍，別去找來源核准人。</li>
+          </ol>
+          <p class="iam-denied">被擋住？去下表找「你的角色不能看」那一列。</p>
+        </li>
+        <li class="iam-card">
+          <h4>包網商／組織管理員</h4>
+          <p class="iam-can">負責開通跟交代事情，只看得到目錄，看不到信件內容。</p>
+          <ol>
+            <li>在你的管區裡開通、交代，別點案件正文。</li>
+            <li>真的要看內容就走申請，別想繞過。</li>
+            <li>不小心點到正文被擋，就去看欄位沒開那一列。</li>
+          </ol>
+          <p class="iam-denied">被擋住？去下表找「這個欄位沒開給你」那一列。</p>
+        </li>
+        <li class="iam-card">
+          <h4>NGSS3 員工</h4>
+          <p class="iam-can">規劃中：從 NGSS3 跳過來，對到 PRX 身分；登入成功不代表看得到來源。</p>
+          <ol>
+            <li>SSO 開通後從 NGSS3 進來，系統幫你對到 PRX 成員。</li>
+            <li>能不能看來源，還要再過政策跟 Grant 那一關。</li>
+            <li>還在等核准（PENDING）或版次不對就等，別一直重刷。</li>
+          </ol>
+          <p class="iam-denied">被擋住？去下表找「來源還沒點頭」那一列。</p>
+        </li>
+        <li class="iam-card">
+          <h4>平台營運</h4>
+          <p class="iam-can">只看租戶的開通狀態跟目錄，不進案件。</p>
+          <ol>
+            <li>待在租戶那層，看開通跟目錄就好。</li>
+            <li>案件連結不要點，內容跟你無關。</li>
+            <li>有案件問題就丟回客服主線。</li>
+          </ol>
+          <p class="iam-denied">被擋住？去下表找「這個欄位沒開給你」那一列。</p>
+        </li>
+      </ul>
+<h3 class="iam-subhead">同一件事，三種場地差在哪</h3>
+      <div class="rows">
+        <div><h4>合成 Demo</h4><p>全部假資料（NG-MOCK），Grant 是假的核准人批的，隨便玩。</p></div>
+        <div><h4>staging（要申請才進得去）</h4><p>來真的：Grant 跟撤權都算數，想進先申請，憑證自己收好。</p></div>
+        <div><h4>正式</h4><p>上線速度、合不合法、資料放哪一區，都還沒人保證，這一章不背書。</p></div>
+      </div>
+<h3 class="iam-subhead">被擋住別慌：看這張表，找對人</h3>
+      <div class="pan" data-pan-label="被拒原因與下一步對照表">
+      <table class="comparison">
+        <thead><tr><th scope="col">被拒原因</th><th scope="col">下一步</th><th scope="col">找誰</th></tr></thead>
+        <tbody>
+          <tr><td>來源還沒點頭</td><td>去看授權進度，乖乖等核准，先別查</td><td>來源核准人</td></tr>
+          <tr><td>來源現在連不上</td><td>手邊的事先做，晚點再試；別拿舊資料當即時證據</td><td>晚點再試，不用找人</td></tr>
+          <tr><td>你的角色不能看</td><td>找主管照流程調範圍</td><td>客服主管</td></tr>
+          <tr><td>這個欄位沒開給你</td><td>走加開申請；金額不會出現在畫面跟紀錄裡</td><td>來源核准人＋主管</td></tr>
+          <tr><td>來源授權被收回了</td><td>不要重試，全部重走一次申請</td><td>來源核准人（重新申請）</td></tr>
+          <tr><td>還沒確認這是誰的案子</td><td>走合法綁定流程，別用名字或通訊帳號亂猜</td><td>客服主線</td></tr>
+        </tbody>
+      </table>
+      </div>
+<h3 class="iam-subhead">想挖更深？進階說明在這裡</h3>
+      <details><summary>怎麼進來</summary><div class="detail"><ul>            <li>PRX 獨立登入：選入口與帳號後登入，不用 NGSS3。Demo 目前只開放這一種。</li>
+            <li>NGSS3 登入（規劃選項）：跳過去驗完身分再跳回來；不收密碼，登入成功不代表看得到來源。</li>
+            <li>兩個都綁（規劃選項）：同一個人可以兩邊都綁，信箱一樣也不會自動合併，要重驗一次。</li></ul></div></details>
+      <details><summary>報到跟查資料是兩回事</summary><div class="detail"><ul>            <li>登入只幫你報到，沒發來源資料的門票。</li>
+            <li>要看來源：你的角色 × 手上案件 × 綁定過的身分 × 欄位，再跟來源 Grant（ACTIVE＋版次）對一次，全部通過才放行。</li>
+            <li>PRX-only 客服沒 NGSS3 也照這套玩；管理員的 JWT 誰都不借。</li></ul></div></details>
+      <details><summary>檢查的順序：誰先誰後</summary><div class="detail"><ul>            <li>先驗你是誰（Session → 成員 → 工作區），再看案子跟綁定對不對，接著看角色、欄位、Grant 版次，最後看租戶、連線跟 Gateway 健不健康。</li>
+            <li>任何一關沒過就擋下來；還在等核准（PENDING）不能看，斷線就顯示連不上，不會誤判成被拒絕。</li></ul></div></details>
+      <details><summary>授權現在是什麼狀態</summary><div class="detail"><ul>            <li>還在等（PENDING_SOURCE）：來源還沒點頭，不能查。</li>
+            <li>可以用（ACTIVE）：版次對得上才能看，舊版次、新查詢都要重驗。</li>
+            <li>暫停（PAUSED）：新的先擋下來，手上的案子留著。</li>
+            <li>收回（REVOKED）：授權被收走，想看就全部重來，舊資料清掉。</li>
+            <li>過期（EXPIRED）：時間到了，重新申請。</li></ul></div></details>
+      <details><summary>被擋了怎麼辦</summary><div class="detail"><ul>            <li>來源還沒點頭：去看授權進度等核准，先別查。</li>
+            <li>來源連不上：手邊的事先做，晚點再試，別拿舊資料當證據。</li>
+            <li>你的角色不能看：找主管照流程調範圍。</li>
+            <li>這個欄位沒開：走加開申請，金額不會出現在畫面跟紀錄裡。</li>
+            <li>授權被收回：別重試，全部重走一次申請。</li>
+            <li>還沒確認是誰的案子：走合法綁定，別用名字或通訊帳號亂猜。</li></ul></div></details>
+      <details><summary>兩條路長這樣</summary><div class="detail"><ul>            <li>報到這條路：NGSS3 驗完 → 對到 PRX 成員。</li>
+            <li>查資料這條路：PRX 政策跟來源 Grant 都點頭 → 模擬 Gateway 只吐你能看的欄位。</li>
+            <li>兩條路分開驗；前端不直接碰來源，查詢一定走後端認過的案子。</li></ul></div></details>
+      <div class="disclosures">
+        <details><summary>範圍與限制</summary><div class="detail">
+          <p>本章為合成 Demo 說明：登入、角色、Grant 皆為模擬；未連真實 NGSS3，未收密碼，不證明正式身份或授權安全。</p>
+          <p>正式環境的 SLO、合法性、資料區域另行確認，本章不承諾；staging 需人類另行授權才進入。</p>
+        </div></details>
+      </div>
+      <p class="bridge"><a href="#walkthrough">下一站：照清單一項一項走。</a></p>
+    </section>
+<!-- /iam:chapter -->
+  </main>
+</div>
+<footer class="frame footer"><span>PRX 產品設計與體驗 Demo　2026 年 11 月 3 日</span><a href="./guide.html">產品與整合指南</a><a href="#top">回到開頭</a></footer>
+<script>
+// Wide diagrams and tables pan inside their own region; expose it to keyboard and AT only while it overflows.
+const panObserver = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    if (target.scrollWidth > target.clientWidth + 1) {
+      target.setAttribute('role', 'region');
+      target.setAttribute('aria-label', target.dataset.panLabel + '（可左右捲動）');
+      target.tabIndex = 0;
+    } else {
+      target.removeAttribute('role');
+      target.removeAttribute('aria-label');
+      target.removeAttribute('tabindex');
+    }
+  }
+});
+document.querySelectorAll('.pan').forEach(pan => panObserver.observe(pan));
+
+for (const switcher of document.querySelectorAll('[data-switcher]')) {
+  const choices = switcher.querySelector('.choices');
+  const buttons = Array.from(choices.querySelectorAll('button'));
+  function select(active) {
+    for (const button of buttons) {
+      const selected = button === active;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => select(button));
+  select(buttons[0]);
+  choices.hidden = false;
+}
+
+const legacyTopics = [
+  'positioning','positioning','routes','architecture','phase-zero','vertical-slice',
+  'queue','resume','player-context','handoff','sla','agent-tools','protection','closeout','evidence','scale'
+];
+function revealLinkedDetail() {
+  const hash = location.hash.slice(1);
+  const legacyTopic = /^\d+$/.test(hash) ? legacyTopics[Number(hash) - 1] : null;
+  const target = document.getElementById(legacyTopic ? 'topic-' + legacyTopic : hash);
+  const detail = target?.closest('details');
+  if (!detail) return;
+  detail.open = true;
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', revealLinkedDetail);
+revealLinkedDetail();
+
+const chapterLinks = Array.from(document.querySelectorAll('.index a'));
+const chapters = chapterLinks.map(link => document.getElementById(link.hash.slice(1)));
+function markChapter() {
+  let current = chapters.findLastIndex(chapter => chapter.getBoundingClientRect().top <= 120);
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = chapters.length - 1;
+  chapterLinks.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+let pending = false;
+function scheduleChapterMark() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    pending = false;
+    markChapter();
+  });
+}
+window.addEventListener('scroll', scheduleChapterMark, {passive:true});
+window.addEventListener('resize', scheduleChapterMark);
+document.addEventListener('toggle', scheduleChapterMark, true);
+markChapter();
+</script>
+</body>
+</html>
