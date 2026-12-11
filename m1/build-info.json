@@ -1,10 +1,10 @@
 {
-  "source_commit": "da0d06cd0878c85fff1714d8b3eef66f71eb4fe9",
+  "source_commit": "7adcf604afd58c86589c2ec3a5be15d472c227d8",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
   "spec_baseline": {
-    "retrieved_at": "2026-12-02",
+    "retrieved_at": "2026-12-11",
     "pages": {
       "06.2": {
         "id": "70714729",
@@ -14,7 +14,7 @@
       "03": {
         "id": "62424386",
         "title": "03 問題決策",
-        "version": 70
+        "version": 94
       },
       "01.1": {
         "id": "62424368",
@@ -24,7 +24,7 @@
       "01.2.1": {
         "id": "62424377",
         "title": "01.2.1 業務資料與狀態規則",
-        "version": 31
+        "version": 38
       },
       "01.4.1.1": {
         "id": "70713575",
@@ -34,12 +34,12 @@
       "01.4.1.2": {
         "id": "70713576",
         "title": "01.4.1.2 共通規範與操作索引",
-        "version": 31
+        "version": 63
       },
       "01.4.1.3": {
         "id": "70715278",
         "title": "01.4.1.3 多語系對照文件",
-        "version": 5
+        "version": 10
       },
       "A01": {
         "id": "70714939",
@@ -64,22 +64,22 @@
       "A05": {
         "id": "70714950",
         "title": "01.3.3.1 站內客服（A05）",
-        "version": 19
+        "version": 99
       },
       "A12": {
         "id": "70714951",
         "title": "01.3.3.2 對話資料儲存（A12）",
-        "version": 8
+        "version": 21
       },
       "A06": {
         "id": "70714953",
         "title": "01.3.4.1 收件匣與工作台（A06）",
-        "version": 7
+        "version": 44
       },
       "A07": {
         "id": "70714954",
         "title": "01.3.4.2 客服狀態、分派、回覆與內部協作（A07）",
-        "version": 19
+        "version": 75
       },
       "A08": {
         "id": "70714956",
@@ -128,18 +128,18 @@
       },
       "TEN-33": {
         "id": "70715455",
-        "title": "上線準備清單",
-        "version": 13
+        "title": "TEN-33 上線準備清單",
+        "version": 50
       },
       "TEN-11": {
         "id": "70713603",
-        "title": "帳號與權限",
-        "version": 55
+        "title": "01.4.7.1 TEN-11 帳號與權限",
+        "version": 97
       },
       "TEN-13": {
         "id": "70713605",
-        "title": "渠道接入與業務整合",
-        "version": 30
+        "title": "TEN-13 渠道接入與業務整合",
+        "version": 94
       },
       "TEN-16": {
         "id": "70713608",
@@ -163,13 +163,13 @@
       },
       "TEN-03": {
         "id": "70713586",
-        "title": "客服中心收件匣",
-        "version": 19
+        "title": "TEN-03 客服中心收件匣",
+        "version": 70
       },
       "TEN-04": {
         "id": "70713587",
-        "title": "案件處理",
-        "version": 33
+        "title": "TEN-04 案件處理",
+        "version": 153
       },
       "TEN-02": {
         "id": "70713585",
@@ -178,8 +178,8 @@
       },
       "PLY-01": {
         "id": "70713620",
-        "title": "Web IM 與我的服務案件",
-        "version": 24
+        "title": "PLY-01 Web IM 與我的服務案件",
+        "version": 59
       },
       "00": {
         "id": "70715120",
@@ -189,18 +189,48 @@
       "04": {
         "id": "62424388",
         "title": "04 開發交付",
-        "version": 17
+        "version": 27
+      },
+      "D43": {
+        "id": "70714896",
+        "title": "D43 租戶上線準備逐項檢查",
+        "version": 49
+      },
+      "D46": {
+        "id": "70715454",
+        "title": "【已決議】D46 租戶後台進線與自動分派規則設定",
+        "version": 10
+      },
+      "05": {
+        "id": "70716725",
+        "title": "05 測試驗收",
+        "version": 11
+      },
+      "03.1": {
+        "id": "70717301",
+        "title": "03.1 已決議與驗收前提歸檔",
+        "version": 5
+      },
+      "01.4.1.4": {
+        "id": "70717462",
+        "title": "01.4.1.4  UI 出圖規格表",
+        "version": 21
+      },
+      "01.4.1.5": {
+        "id": "70717775",
+        "title": "01.4.1.5 共通彈窗與通知彙總",
+        "version": 24
       }
     }
   },
-  "known_gap_count": 0,
+  "known_gap_count": 1,
   "acceptance": "Published (Not Accepted)",
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/index-BtJWJlcO.css": "dca0f66797dd65d110ed32f1298cb50dc65012a11c958edbaf41814375d06bf7",
-    "assets/index-C__7CEXK.js": "c49b40a2bc29e6cbfc169d56fd38f1541d9ad68a3a4d323201db93c95d3eb657",
-    "index.html": "2a09a55c20bcd25d9cbdb3c3e14de928f65971950280ff60dbcb618352b4ea72",
+    "assets/index-B_icVnc6.js": "c9b47fe4e18ddcd6e9275ce0961625390b9f15391272f6187417016550e4cce5",
+    "assets/index-xty6M38V.css": "831f7dfda94f5749df67c635d140c6f1f4900cd089984f43dbd5331e1da1eac2",
+    "index.html": "0b24867e3e5bd816b1beae6b8c45102222c12cca723626bd5483bebdc11dd452",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"
