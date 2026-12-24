@@ -1,5 +1,5 @@
 {
-  "source_commit": "8233338d4b8718a828ab10301defc55a4f51336d",
+  "source_commit": "6f73efcac2865b7a860c79f2fe2f181c1f617d96",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
@@ -99,7 +99,7 @@
       "ADM-01": {
         "id": "70713579",
         "title": "客戶列表",
-        "version": 43
+        "version": 44
       },
       "ADM-02": {
         "id": "70713580",
@@ -258,9 +258,9 @@
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/index-BcoWj2vB.css": "0f720075ba6070941addcd37ed9135bf1b328bf97e0df0c63926fe11a4a874be",
-    "assets/index-BkBXiukL.js": "d0c578b702cc8bae7a54e5beba4216f8ef9975c4efe3b57984aac8e8a5727cc3",
-    "index.html": "5ae8564bbca6d4cae4aca9290985e215594b5634351f1ab0ee9beca1040cd5f3",
+    "assets/index-D04hnkHT.css": "68a9fbfe19bc3b1d418643196525300fb048b8731f165fa8c83d8e9252be78da",
+    "assets/index-ddXTQKKf.js": "5cf97ab6c186d6c6d62f1b66349d2bdaa24f871a22ea002ed287f75d9475feff",
+    "index.html": "6299ef589c2bbae7e4cded0893a1ccd8208e43cb8f16a91d1d78ec838a8f3e98",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"
