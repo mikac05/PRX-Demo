@@ -1,5 +1,5 @@
 {
-  "source_commit": "6f73efcac2865b7a860c79f2fe2f181c1f617d96",
+  "source_commit": "294f0463be33a287bda33cd9da0441a2676b205c",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
@@ -39,7 +39,7 @@
       "A01": {
         "id": "70714939",
         "title": "01.3.1.1 總控台登入與租戶開通（A01）",
-        "version": 65
+        "version": 67
       },
       "H02": {
         "id": "70714940",
@@ -99,7 +99,7 @@
       "ADM-01": {
         "id": "70713579",
         "title": "客戶列表",
-        "version": 44
+        "version": 46
       },
       "ADM-02": {
         "id": "70713580",
@@ -109,7 +109,7 @@
       "ADM-03": {
         "id": "70713581",
         "title": "平台操作紀錄",
-        "version": 32
+        "version": 34
       },
       "ADM-04": {
         "id": "70713582",
@@ -174,7 +174,7 @@
       "00": {
         "id": "70715120",
         "title": "修訂紀錄",
-        "version": 189
+        "version": 190
       },
       "04": {
         "id": "62424388",
@@ -258,9 +258,9 @@
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/index-D04hnkHT.css": "68a9fbfe19bc3b1d418643196525300fb048b8731f165fa8c83d8e9252be78da",
-    "assets/index-ddXTQKKf.js": "5cf97ab6c186d6c6d62f1b66349d2bdaa24f871a22ea002ed287f75d9475feff",
-    "index.html": "6299ef589c2bbae7e4cded0893a1ccd8208e43cb8f16a91d1d78ec838a8f3e98",
+    "assets/index-BTzC6LRv.js": "706a4971eb8df58b5ad4d35d0b61b4e7aa634eaa28e85ca01867d28223d95619",
+    "assets/index-DbX2fStR.css": "5f2fc04ad52cf7066564f79f9bee9168947e41277407413e1ae05091c04f7a66",
+    "index.html": "2e4c3b61140d2ef11efbcc238e8c3c57e9db1b2cafa35df614af98552ee88d29",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"
