@@ -1,225 +1,255 @@
 {
-  "source_commit": "b570fd789241b89a99cd806c4c6ecd735266cb71",
+  "source_commit": "8233338d4b8718a828ab10301defc55a4f51336d",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
   "spec_baseline": {
-    "retrieved_at": "2026-12-11",
+    "retrieved_at": "2026-12-24T04:36:15.716151+00:00",
     "pages": {
       "06.2": {
         "id": "70714729",
         "title": "06.2 文件維護規則",
-        "version": 25
+        "version": 44
       },
       "03": {
         "id": "62424386",
         "title": "03 問題決策",
-        "version": 94
+        "version": 116
       },
       "01.1": {
         "id": "62424368",
         "title": "01.1 模組、資料邊界、角色",
-        "version": 48
+        "version": 60
       },
       "01.2.1": {
         "id": "62424377",
         "title": "01.2.1 業務資料與狀態規則",
-        "version": 38
-      },
-      "01.4.1.1": {
-        "id": "70713575",
-        "title": "01.4.1.1 介面架構與導覽",
-        "version": 33
+        "version": 48
       },
       "01.4.1.2": {
         "id": "70713576",
         "title": "01.4.1.2 共通規範與操作索引",
-        "version": 63
+        "version": 81
       },
       "01.4.1.3": {
         "id": "70715278",
         "title": "01.4.1.3 多語系對照文件",
-        "version": 10
+        "version": 12
       },
       "A01": {
         "id": "70714939",
         "title": "01.3.1.1 總控台登入與租戶開通（A01）",
-        "version": 45
+        "version": 65
       },
       "H02": {
         "id": "70714940",
         "title": "01.3.1.2 業務平台整合、登入與個人設定（H02）",
-        "version": 44
+        "version": 68
       },
       "H01": {
         "id": "70714945",
         "title": "01.3.2.2 安全隔離與受控資料交換（H01）",
-        "version": 10
+        "version": 29
       },
       "A11": {
         "id": "70714947",
         "title": "01.3.2.1角色與資料觀看權限（A11）",
-        "version": 31
+        "version": 46
       },
       "A05": {
         "id": "70714950",
         "title": "01.3.3.1 站內客服（A05）",
-        "version": 99
+        "version": 109
       },
       "A12": {
         "id": "70714951",
         "title": "01.3.3.2 對話資料儲存（A12）",
-        "version": 21
+        "version": 30
       },
       "A06": {
         "id": "70714953",
         "title": "01.3.4.1 收件匣與工作台（A06）",
-        "version": 44
+        "version": 73
       },
       "A07": {
         "id": "70714954",
         "title": "01.3.4.2 客服狀態、分派、回覆與內部協作（A07）",
-        "version": 75
+        "version": 99
       },
       "A08": {
         "id": "70714956",
         "title": "01.3.5.1 案件生命週期與評價（A08）",
-        "version": 13
+        "version": 66
       },
       "A09": {
         "id": "70714957",
         "title": "01.3.5.2 追蹤、通知與服務時間統計（A09）",
-        "version": 12
+        "version": 45
       },
       "A18": {
         "id": "70714925",
         "title": "01.3.6.1 玩家備註（A18）",
-        "version": 11
+        "version": 29
       },
       "AUTH-02": {
         "id": "70713578",
         "title": "總控台登入",
-        "version": 24
+        "version": 31
       },
       "ADM-01": {
         "id": "70713579",
         "title": "客戶列表",
-        "version": 31
+        "version": 43
       },
       "ADM-02": {
         "id": "70713580",
         "title": "客戶詳情與服務授權",
-        "version": 47
+        "version": 76
       },
       "ADM-03": {
         "id": "70713581",
         "title": "平台操作紀錄",
-        "version": 21
+        "version": 32
       },
       "ADM-04": {
         "id": "70713582",
         "title": "總控個人設定",
-        "version": 22
+        "version": 27
       },
       "AUTH-01": {
         "id": "70713577",
         "title": "租戶登入",
-        "version": 34
+        "version": 57
       },
       "TEN-33": {
         "id": "70715455",
         "title": "TEN-33 上線準備清單",
-        "version": 50
+        "version": 54
       },
       "TEN-11": {
         "id": "70713603",
         "title": "01.4.7.1 TEN-11 帳號與權限",
-        "version": 97
+        "version": 128
       },
       "TEN-13": {
         "id": "70713605",
         "title": "TEN-13 渠道接入與業務整合",
-        "version": 94
+        "version": 101
       },
       "TEN-16": {
         "id": "70713608",
         "title": "租戶操作紀錄",
-        "version": 21
+        "version": 34
       },
       "TEN-21": {
         "id": "70713609",
         "title": "租戶個人設定",
-        "version": 25
+        "version": 44
       },
       "TEN-22": {
         "id": "70713610",
         "title": "玩家備註設定",
-        "version": 17
+        "version": 26
       },
       "TEN-01": {
         "id": "70713584",
         "title": "雙角色整合儀表板（M1 簡化版）",
-        "version": 22
+        "version": 44
       },
       "TEN-03": {
         "id": "70713586",
         "title": "TEN-03 客服中心收件匣",
-        "version": 70
+        "version": 109
       },
       "TEN-04": {
         "id": "70713587",
         "title": "TEN-04 案件處理",
-        "version": 153
-      },
-      "TEN-02": {
-        "id": "70713585",
-        "title": "我的工作",
-        "version": 16
+        "version": 212
       },
       "PLY-01": {
         "id": "70713620",
         "title": "PLY-01 Web IM 與我的服務案件",
-        "version": 59
+        "version": 74
       },
       "00": {
         "id": "70715120",
         "title": "修訂紀錄",
-        "version": 54
+        "version": 189
       },
       "04": {
         "id": "62424388",
         "title": "04 開發交付",
-        "version": 27
+        "version": 33
       },
       "D43": {
         "id": "70714896",
         "title": "D43 租戶上線準備逐項檢查",
-        "version": 49
+        "version": 55
       },
       "D46": {
         "id": "70715454",
         "title": "【已決議】D46 租戶後台進線與自動分派規則設定",
-        "version": 10
+        "version": 11
       },
       "05": {
         "id": "70716725",
         "title": "05 測試驗收",
-        "version": 11
+        "version": 16
       },
       "03.1": {
         "id": "70717301",
         "title": "03.1 已決議與驗收前提歸檔",
-        "version": 5
+        "version": 20
       },
       "01.4.1.4": {
         "id": "70717462",
         "title": "01.4.1.4  UI 出圖規格表",
-        "version": 21
+        "version": 70
       },
       "01.4.1.5": {
         "id": "70717775",
         "title": "01.4.1.5 共通彈窗與通知彙總",
-        "version": 24
+        "version": 40
+      },
+      "A25": {
+        "id": "70718970",
+        "title": "01.3.5.3 服務時計與自動倒數（A25）",
+        "version": 15
+      },
+      "TEN-04.1": {
+        "id": "70719031",
+        "title": "TEN-04.1 案件處理：時計與追蹤",
+        "version": 4
+      },
+      "TEN-04.2": {
+        "id": "70719074",
+        "title": "TEN-04.2 案件處理：結案評價",
+        "version": 5
+      },
+      "TEN-04.3": {
+        "id": "70719087",
+        "title": "TEN-04.3 案件處理：對話與回覆操作",
+        "version": 3
+      },
+      "TEN-04.4": {
+        "id": "70719088",
+        "title": "TEN-04.4 案件處理：右側詳情區",
+        "version": 4
+      },
+      "TEN-04.5": {
+        "id": "70719089",
+        "title": "TEN-04.5 案件處理：後續里程碑擴充",
+        "version": 7
+      },
+      "TEN-04.6": {
+        "id": "70719136",
+        "title": "TEN-04.6 案件處理：測試案件呈現",
+        "version": 1
+      },
+      "01.4.1.6": {
+        "id": "70719025",
+        "title": "01.4.1.6 共用介面元件",
+        "version": 8
       }
     }
   },
@@ -228,9 +258,9 @@
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/index-D6TxanNL.css": "88a9b0f9b76f0d72f0a6f0f4f6bedb7f187f3e65ae46873287c8e50e3bff66ab",
-    "assets/index-n1xASjxo.js": "a5d0b28cb7deb46f233155b5832c03336e4fb5f6bef1abfae11c8092965f497f",
-    "index.html": "0fb6abbfd77c51358ba173fab5f1d1bccbb8b5f1c18fcfbc55e2f69b8d008324",
+    "assets/index-BcoWj2vB.css": "0f720075ba6070941addcd37ed9135bf1b328bf97e0df0c63926fe11a4a874be",
+    "assets/index-BkBXiukL.js": "d0c578b702cc8bae7a54e5beba4216f8ef9975c4efe3b57984aac8e8a5727cc3",
+    "index.html": "5ae8564bbca6d4cae4aca9290985e215594b5634351f1ab0ee9beca1040cd5f3",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"
