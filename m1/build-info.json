@@ -1,5 +1,5 @@
 {
-  "source_commit": "566104eb3ea95d04dbbabadcabdf628ecfe89508",
+  "source_commit": "f0dd7de5e6f730cba2198a6c20b13f1c5c045184",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
@@ -139,12 +139,12 @@
       "TEN-16": {
         "id": "70713608",
         "title": "租戶操作紀錄",
-        "version": 34
+        "version": 35
       },
       "TEN-21": {
         "id": "70713609",
         "title": "租戶個人設定",
-        "version": 44
+        "version": 45
       },
       "TEN-22": {
         "id": "70713610",
@@ -258,9 +258,9 @@
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/index-C6xumbCB.css": "bc7b755e0065689eee46454169b3aabeb68a85cf1d6ee05013a4c947ab8942ec",
-    "assets/index-L3I3Fgf7.js": "0c90dc42c656e10647ed18bc4955368e934bc002f7d4e9ba9696ba2273b9e1a3",
-    "index.html": "0841e1ac3cfaec7c6a97ff43a4ce796b37c3ed4890a46f50eb927556b4addf19",
+    "assets/index-BPVIlaHP.css": "5eb9949d606b5111cc4cf9912ded590391a4f07758e7cc06e9473c27ef55db14",
+    "assets/index-D8Esqc01.js": "2dca3abecb0c69bee675679e4a9f4014b2c94242ad11acd7be5f14fbb274838d",
+    "index.html": "333375f4da3049409b8c066f63233f7116b012cf68e91f9fdeb945dccebcfc5c",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"
