@@ -1,65 +1,65 @@
 {
-  "source_commit": "adbe69f9d4731c19f3cd4d89fa252e256a4a2074",
+  "source_commit": "f1d0429ce41cffc6f25aa3c88c30ecf4394d736e",
   "dirty": false,
   "base": "/PRX-Demo/m1/",
   "kind": "pages",
   "spec_baseline": {
-    "retrieved_at": "2026-12-24T04:36:15.716151+00:00",
+    "retrieved_at": "2026-12-29T04:29:22+00:00",
     "pages": {
       "06.2": {
         "id": "70714729",
         "title": "06.2 文件維護規則",
-        "version": 44
+        "version": 46
       },
       "03": {
         "id": "62424386",
         "title": "03 問題決策",
-        "version": 116
+        "version": 136
       },
       "01.1": {
         "id": "62424368",
         "title": "01.1 模組、資料邊界、角色",
-        "version": 60
+        "version": 67
       },
       "01.2.1": {
         "id": "62424377",
         "title": "01.2.1 業務資料與狀態規則",
-        "version": 48
+        "version": 53
       },
       "01.4.1.2": {
         "id": "70713576",
         "title": "01.4.1.2 共通規範與操作索引",
-        "version": 81
+        "version": 88
       },
       "01.4.1.3": {
         "id": "70715278",
         "title": "01.4.1.3 多語系對照文件",
-        "version": 12
+        "version": 13
       },
       "A01": {
         "id": "70714939",
         "title": "01.3.1.1 總控台登入與租戶開通（A01）",
-        "version": 67
+        "version": 70
       },
       "H02": {
         "id": "70714940",
         "title": "01.3.1.2 業務平台整合、登入與個人設定（H02）",
-        "version": 68
+        "version": 70
       },
       "H01": {
         "id": "70714945",
         "title": "01.3.2.2 安全隔離與受控資料交換（H01）",
-        "version": 29
+        "version": 31
       },
       "A11": {
         "id": "70714947",
         "title": "01.3.2.1角色與資料觀看權限（A11）",
-        "version": 46
+        "version": 49
       },
       "A05": {
         "id": "70714950",
         "title": "01.3.3.1 站內客服（A05）",
-        "version": 109
+        "version": 115
       },
       "A12": {
         "id": "70714951",
@@ -69,122 +69,122 @@
       "A06": {
         "id": "70714953",
         "title": "01.3.4.1 收件匣與工作台（A06）",
-        "version": 73
+        "version": 75
       },
       "A07": {
         "id": "70714954",
         "title": "01.3.4.2 客服狀態、分派、回覆與內部協作（A07）",
-        "version": 99
+        "version": 104
       },
       "A08": {
         "id": "70714956",
         "title": "01.3.5.1 案件生命週期與評價（A08）",
-        "version": 66
+        "version": 68
       },
       "A09": {
         "id": "70714957",
-        "title": "01.3.5.2 追蹤、通知與服務時間統計（A09）",
+        "title": "01.3.5.2 內部追蹤與提醒（A09）",
         "version": 45
       },
       "A18": {
         "id": "70714925",
         "title": "01.3.6.1 玩家備註（A18）",
-        "version": 29
+        "version": 32
       },
       "AUTH-02": {
         "id": "70713578",
-        "title": "總控台登入",
+        "title": "AUTH-02 總控台登入",
         "version": 31
       },
       "ADM-01": {
         "id": "70713579",
-        "title": "客戶列表",
+        "title": "ADM-01 客戶列表",
         "version": 46
       },
       "ADM-02": {
         "id": "70713580",
-        "title": "客戶詳情與服務授權",
-        "version": 76
+        "title": "ADM-02 客戶詳情與服務授權",
+        "version": 79
       },
       "ADM-03": {
         "id": "70713581",
-        "title": "平台操作紀錄",
+        "title": "ADM-03 平台操作紀錄",
         "version": 34
       },
       "ADM-04": {
         "id": "70713582",
-        "title": "總控個人設定",
-        "version": 27
+        "title": "ADM-04 總控台個人設定",
+        "version": 28
       },
       "AUTH-01": {
         "id": "70713577",
-        "title": "租戶登入",
-        "version": 57
+        "title": "AUTH-01 租戶登入",
+        "version": 59
       },
       "TEN-33": {
         "id": "70715455",
         "title": "TEN-33 上線準備清單",
-        "version": 54
+        "version": 56
       },
       "TEN-11": {
         "id": "70713603",
         "title": "01.4.7.1 TEN-11 帳號與權限",
-        "version": 128
+        "version": 140
       },
       "TEN-13": {
         "id": "70713605",
         "title": "TEN-13 渠道接入與業務整合",
-        "version": 101
+        "version": 103
       },
       "TEN-16": {
         "id": "70713608",
-        "title": "租戶操作紀錄",
-        "version": 35
+        "title": "TEN-16 租戶操作紀錄",
+        "version": 41
       },
       "TEN-21": {
         "id": "70713609",
-        "title": "租戶個人設定",
-        "version": 45
+        "title": "TEN-21 租戶個人設定",
+        "version": 48
       },
       "TEN-22": {
         "id": "70713610",
-        "title": "玩家備註設定",
-        "version": 26
+        "title": "TEN-22 玩家備註設定",
+        "version": 29
       },
       "TEN-01": {
         "id": "70713584",
-        "title": "雙角色整合儀表板（M1 簡化版）",
-        "version": 44
+        "title": "TEN-01 客服後台雙角色整合儀表板",
+        "version": 52
       },
       "TEN-03": {
         "id": "70713586",
         "title": "TEN-03 客服中心收件匣",
-        "version": 109
+        "version": 119
       },
       "TEN-04": {
         "id": "70713587",
         "title": "TEN-04 案件處理",
-        "version": 212
+        "version": 215
       },
       "PLY-01": {
         "id": "70713620",
         "title": "PLY-01 Web IM 與我的服務案件",
-        "version": 74
+        "version": 76
       },
       "00": {
         "id": "70715120",
-        "title": "修訂紀錄",
-        "version": 190
+        "title": "00 需求維護與修訂紀錄",
+        "version": 239
       },
       "04": {
         "id": "62424388",
         "title": "04 開發交付",
-        "version": 33
+        "version": 37
       },
       "D43": {
         "id": "70714896",
         "title": "D43 租戶上線準備逐項檢查",
-        "version": 55
+        "version": 57
       },
       "D46": {
         "id": "70715454",
@@ -199,17 +199,17 @@
       "03.1": {
         "id": "70717301",
         "title": "03.1 已決議與驗收前提歸檔",
-        "version": 20
+        "version": 49
       },
       "01.4.1.4": {
         "id": "70717462",
         "title": "01.4.1.4  UI 出圖規格表",
-        "version": 70
+        "version": 76
       },
       "01.4.1.5": {
         "id": "70717775",
         "title": "01.4.1.5 共通彈窗與通知彙總",
-        "version": 40
+        "version": 44
       },
       "A25": {
         "id": "70718970",
@@ -229,17 +229,17 @@
       "TEN-04.3": {
         "id": "70719087",
         "title": "TEN-04.3 案件處理：對話與回覆操作",
-        "version": 3
+        "version": 4
       },
       "TEN-04.4": {
         "id": "70719088",
         "title": "TEN-04.4 案件處理：右側詳情區",
-        "version": 4
+        "version": 12
       },
       "TEN-04.5": {
         "id": "70719089",
         "title": "TEN-04.5 案件處理：後續里程碑擴充",
-        "version": 7
+        "version": 26
       },
       "TEN-04.6": {
         "id": "70719136",
@@ -249,7 +249,32 @@
       "01.4.1.6": {
         "id": "70719025",
         "title": "01.4.1.6 共用介面元件",
-        "version": 8
+        "version": 12
+      },
+      "M1.1": {
+        "id": "70717861",
+        "title": "M1.1 平台地基：骨架、開通、雙登入與權限隔離",
+        "version": 12
+      },
+      "M1.2": {
+        "id": "70717862",
+        "title": "M1.2 站內客服與收件匣閉環",
+        "version": 12
+      },
+      "M1.3": {
+        "id": "70717863",
+        "title": "M1.3 案件生命週期、追蹤與玩家備註",
+        "version": 29
+      },
+      "UIM1": {
+        "id": "70719550",
+        "title": "01.4.1.4.1 M1 UI 出圖規格表",
+        "version": 19
+      },
+      "UISHARED": {
+        "id": "70720839",
+        "title": "01.4.1.4.0 全站共用元件",
+        "version": 2
       }
     }
   },
@@ -258,9 +283,67 @@
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/index-CaPCjLzV.css": "87cf0b0f233e211aabb4131c646e475b8495497a3b26c818ced6a6acf9d802b0",
-    "assets/index-DdS6O2Ce.js": "8e28eefb19cae77e3d6ab7070a44ab8e11fd0c9b6fc147c143f562dbb35ff105",
-    "index.html": "8a46aff0fa25fe77eb8591177311e1553d4088c709a6250e85c776ff2ae9dceb",
+    "assets/admin-BrDxTxag.js": "184d7568c66fb8a81200754e9c7d91a8df16581de30186a056c43c41fd2e1838",
+    "assets/admin-CK1l4fdP.css": "f67cec2d029ed51ef45f691e902fe2c0b814c5fc7f32bc9aacbc6dddb1c68e6e",
+    "assets/color-C_337lpO.js": "018f8dd79bed3ae91fc246a185e1e5e194c137732f9692ada71e3c45919d44be",
+    "assets/console-wN2e-nYz.svg": "48af59bc3257bcea9b7c4310f2ed7de444ce11bf9343634a3875120c5393dc94",
+    "assets/context-DxtFwDfh.js": "c2bc4e4fe566cebee2eaecc090e2aa5dbdaf5935e40671bfcf28ca9b5518cf56",
+    "assets/ControlApp--JKmOFD5.js": "d5f2edef8f009f0ba7080767bc652d48441e93ed37d17ae434ea7f30ade35800",
+    "assets/ControlApp-nTS4EEIp.css": "79361ccc431af9ce10cfc8b7dc86abf003cb51d4d6b6bed6446c9119802907e0",
+    "assets/ControlLogin-CVA9uHEv.js": "30d35853e53f98e5ed65d1e95933c395814c100751c9162aebe56e8a59c0ac98",
+    "assets/core-qbW_buCu.js": "028c2406cd344f087f989f235e727164f86abde8a70106d52c455b4a9a5e931a",
+    "assets/CredentialsForm-BDTzWUa2.js": "7a4508a34eb344dc6f4b9c67b82655bdd913fad48cc6bd63be2d5830d45b0103",
+    "assets/demo-auth-DUmtF7jq.js": "cabd908c785c44d15601b19f04b188c633cef276ca3954ecdd3f1c6fbc2197ff",
+    "assets/demo-stage-BS-fv1Ol.css": "45b9e022e01dc3db07af622ad698bc0ce071d71dc30eb6e80ba1fcfcbddc2651",
+    "assets/demo-stage-BWKopthS.js": "e5689bff73c3261b18c6a1f645a09c87b83a14cde98c1c76a1c0f52aaf815f92",
+    "assets/DemoLoginPicker-C2GHbJ20.js": "50703fe2578ab31fcf0988582d271646c5fdc44d7159f2350ed907a278deba9e",
+    "assets/DemoPanel-B7l0ZnPe.js": "4b8546a94fdfdcd50e072e5cb8d44cfaba9115262e63eded7146afe909167f04",
+    "assets/DemoStage-dbwJJI6d.js": "2349bd266feb643801b3ff7815b6ecc477ede37fe8d1de63feb1bacb99199f93",
+    "assets/floating-BMyMsKFW.js": "ae2fe54d025b3fb765c3a7b45988b47fa0d5f402bb9346050b92fd26ed17b1af",
+    "assets/iam-21qHTFXl.css": "6c8680b50e620cebcc462d336f9ecfdd21190d346cd7639a25513d210f460f04",
+    "assets/InboxWorkspace-D9gB3ejY.js": "79d5a71697fc8d0a4c87dc68bbe52db6e667fd2049cbbf5abe86f5fd231024aa",
+    "assets/InboxWorkspace-Dea6W05_.css": "d1326a65bfdc36b6d12840a177c1e13839e5c8e16d242d89c6f76faac006a0bf",
+    "assets/index-5nnATBt8.js": "3b1d2bef61cdc92c44bb9109e13a1cf6e0aa8c45577f13a773a2ee6c8f878945",
+    "assets/index-BEXgVIxc.css": "3ea665679cf6730b67579eb7899ed25e135453c840b3f303873bd547eec1ec3a",
+    "assets/index-D4b-gLq8.js": "3d360fa5e28bbf8cddc37173daa9dccb52a65b9dd6ae1beda8b4d9ae7a8c41fe",
+    "assets/index-DWU2KCKc.js": "bbff1edce9e94d23cc46b6a2004eb04abe87808af734e070b4474b590b40326b",
+    "assets/index-DyboWxmk.js": "ec1565b0e705b99153e98b9c8be3e9500b280224ec0423219234ed1b0f73930f",
+    "assets/LaunchChecklistPage-CgmKWtwr.css": "493edbdf23b67d05b31ffaad6f8e07676cabc6ee1ff9c344d76085a274dabbeb",
+    "assets/LaunchChecklistPage-Cio0ywrc.js": "5ecc9d436cdae385416ed50113780001a23b1a31bf3fd71741c6ef78db7f2b44",
+    "assets/nav-BNI13ett.js": "df3cd64a1dc82259a6d4520645fb61490a2f75da60dd21461fac6b6b68471964",
+    "assets/nav-model-CobULWX-.js": "325b8148601392c055d0a0af9fb362dd573dc5213cc01771b1637fb882fee33f",
+    "assets/navigation-zllCgpTg.js": "be70ccd6270ed2e823b822d1a0c4b1817b8241f3740551e2aa088a1b75739339",
+    "assets/pages-CCyu5RLL.js": "73c2b5b7041e5bfda44921cdc3c3fb70738d077ea2d0717e8d3e1f0a1eb3df38",
+    "assets/PasswordChangeSection-ExlTHjP6.css": "cf6ac072cef468b675be51964a4c5865f015d420db08d5506087f948819e0b18",
+    "assets/PasswordChangeSection-sBNMEO5J.js": "bc381bef0f68f8145fcb8e740cd710b1f6d63af15eb869b630e9ccadc7df92e2",
+    "assets/player-view-D9s4aSHq.js": "3097aa36c2adbd0685d3fe50c4d8fb19e3939c58fb7f5740b1659db0e7c42d4a",
+    "assets/PlayerWebIm-9ZGyGqRS.css": "e427402f3e83bd842463c7b50a53dd0a6ed6c25ddc7791d41df8aa620e0844ab",
+    "assets/PlayerWebIm-CQ7odbWp.js": "94c7886e4bdeba99b14ad4ec0910efe04b2159db300368495427842aaf765377",
+    "assets/ProductApp-DB-vVyPa.js": "6e1a2cc8070544f2f4dcec6482545694ad4781f6bd7d1570c307ff79202db08a",
+    "assets/react-V6aXpvvJ.js": "df6cc2fb48957d2b7908ea7a068e7c5fdee4ac655ab111ee6d8ecc000b27b116",
+    "assets/runtime-uROzD95B.js": "07275fcb577a9fb845e632c3fa618f7b06dea4280cc277f89e6a52cd470ad18b",
+    "assets/screen-text-D5_U4T5k.js": "1c818a0d0fafb5a176629da8868482e601a6aeac83e21c83e0bbd3cfdc7537f8",
+    "assets/SessionGates-CEdG-MLQ.js": "40a079d69a2cbcc8f6f042b3b6ee266ee5b19e4ee2663d90a3bc9ea85832ae44",
+    "assets/side-nav-CsiPsPQD.js": "db78db02dbd11c2ee2532f7c1a87e71ba8e342f2726c6571cb410be3ac13cbc0",
+    "assets/sign-in-picture-By2YvUal.webp": "00ea7f7bd110ba0c2402d4c8ffa73c74a01e0d5d39e232f646a8ec76ae7a21ff",
+    "assets/support-CQNDYTLR.svg": "9ae65e54c6b0de9784e7e12d1c73ce589f2c084c2ade7fd1f9a9896c0e534666",
+    "assets/tenant-pages-DU_x6mLU.js": "6399129d863a7b9ff0bc092c54b7dac2cefc0a01fa073419e2556b2caa2a7aed",
+    "assets/TenantAuditPage-CkJPBeAm.js": "811fdfd9260dfab7fbaf4c4814014509e5921cd4e39422f9e34cf8a720b0a1fa",
+    "assets/TenantAuditPage-DO_hWAL3.css": "3d77d71979dd4cfe639b748f46bcef96025731a5e406a63a139ded67636ce68c",
+    "assets/TenantChannelPage-BfUZHNQY.js": "808b934217d611e55830c87fd0abf56bafbac9c8eb3e3474a224f58cfa71ac6f",
+    "assets/TenantChannelPage-BYAh1aNS.css": "64f58ccd86c22b55e0ecee853aa891e16093e9fea37ee3fd6807f2426b3655fe",
+    "assets/TenantLogin-Bhx4XbxU.js": "be6d20ae209394d11a4adf83c0d4b2db43a3f2c27c8bbe1d1bb9dd371aa90cee",
+    "assets/TenantNotesConfig-DmF5AgIj.js": "7d559bae7421c265671b19006d401e7090b402790aff10826dc70dfe6adf244b",
+    "assets/TenantPeoplePage-B9rge7QU.js": "50f03742eaa6d1cb810354f637b807add40145130efc4817795d8bc22dc765a2",
+    "assets/TenantPeoplePage-DsKHgrlM.css": "582a98280f4ae339b4b42a1e25d9c5fa1a3ad56450bd7b430b28dc9e7658b5ae",
+    "assets/TenantProfilePage-Bjw-MBq2.js": "28d24ff4a4f903c949174ac30990fba02117d0d5fab4f911d192eb9ecee1fa5b",
+    "assets/TenantShell-BsNnT8do.css": "fcd411a85e215e8e1bb723f207fb63fefbc4b97fdbe623e60e3c43ea651b0d49",
+    "assets/TenantShell-CvSfBLcC.js": "9d87195ba90e1d8413e7d47652d23c50c66440208aa2f496860b92469f66be96",
+    "assets/ui-BrCtDIfN.js": "567284ad974f1291f7c7463164cddf429863bdea495cfbd30671cba78ff62a3a",
+    "assets/use-demo-navigation-NY0ZMgeG.js": "d226aeb74dd4dd1f1d743b7aa631e6754e64018d07398c7d1d7ee5dc0b9a1d23",
+    "assets/use-offline-switch-iaRXwwnL.js": "a8540eb93b280b0a1a8a1f18215a2920c0731dbc624f4a917618b01a4c9def5b",
+    "assets/use-settings-draft-CrQS5D7y.js": "143aed80116294c512cb25885339ae410d4f5d1528c473275281c1308b59aa12",
+    "index.html": "a870b63b4b0bb777099f7e9318cea630bc1ecce3024792372c132a3f4800d8cc",
     "presentation/guide.html": "5ade2fd8ebda6ad5e5ec544a228859573452d1b2d94f4e2a94b3c5eabcc826a6",
     "presentation/index.html": "72255a259c7871b6dcd2efc2f3939142cd32815acc5909d4288b77c4b111e4a6",
     "README.md": "461cb85b3ea98ccd09043f8091181a67c8b8b3f2ca3b09c9a8e45cfdd32702ae"

@@ -1,0 +1,1 @@
+function s(c){const r=c.replace("#","").match(/.{2}/g),[a,e,f]=r.map(o=>{const n=parseInt(o,16)/255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4}),t=.2126*a+.7152*e+.0722*f;return(t+.05)/.05>=1.05/(t+.05)?"#000000":"#ffffff"}export{s as c};

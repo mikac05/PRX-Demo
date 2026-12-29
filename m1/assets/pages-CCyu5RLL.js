@@ -1,0 +1,1 @@
+const e=["launch","inbox","people","channel","audit","notes-config","profile"],o=["tenants","tenant-detail","platform-audit","control-profile"],a={cases:{view:"all_authorized"},"case-area":{view:"all_authorized"},work:{view:"my_owned"},"my-work":{view:"my_owned"}};function t(n){return!!n&&e.includes(n)}function i(n){return!!n&&o.includes(n)}export{a as L,t as a,i};
